@@ -1,0 +1,2389 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Week 1: 물음이 온다 Questions Come - Bilingual Interactive Philosophy Learning (한국어/English)</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --primary: #2c5282;
+            --secondary: #4a90a4;
+            --accent: #e07a5f;
+            --text: #2d3748;
+            --bg-light: #f7fafc;
+            --border: #cbd5e0;
+            --success: #48bb78;
+            --warning: #ed8936;
+            --danger: #f56565;
+        }
+        
+        body {
+            font-family: 'Noto Sans KR', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.7;
+            color: var(--text);
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+        
+        header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        
+        header h1 {
+            font-size: 2em;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+        
+        header p {
+            font-size: 1.1em;
+            opacity: 0.95;
+        }
+        
+        .progress-container {
+            background: white;
+            padding: 20px 30px;
+            border-bottom: 2px solid var(--border);
+        }
+        
+        .progress-bar {
+            background: var(--bg-light);
+            height: 24px;
+            border-radius: 12px;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .progress-fill {
+            background: linear-gradient(90deg, var(--success) 0%, var(--secondary) 100%);
+            height: 100%;
+            width: 0%;
+            transition: width 0.5s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+            font-size: 0.85em;
+        }
+        
+        .tabs {
+            display: flex;
+            background: var(--bg-light);
+            border-bottom: 2px solid var(--border);
+            padding: 0 30px;
+            overflow-x: auto;
+        }
+        
+        .tab {
+            padding: 15px 25px;
+            cursor: pointer;
+            border: none;
+            background: transparent;
+            font-size: 1em;
+            font-weight: 600;
+            color: var(--text);
+            opacity: 0.7;
+            transition: all 0.3s ease;
+            border-bottom: 3px solid transparent;
+            white-space: nowrap;
+        }
+        
+        .tab:hover {
+            opacity: 1;
+            background: rgba(255,255,255,0.5);
+        }
+        
+        .tab.active {
+            opacity: 1;
+            color: var(--primary);
+            border-bottom-color: var(--primary);
+            background: white;
+        }
+        
+        .content {
+            padding: 30px;
+        }
+        
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        h2 {
+            color: var(--primary);
+            margin-bottom: 20px;
+            font-size: 1.8em;
+            border-bottom: 3px solid var(--accent);
+            padding-bottom: 10px;
+        }
+        
+        h3 {
+            color: var(--secondary);
+            margin: 25px 0 15px 0;
+            font-size: 1.4em;
+        }
+        
+        .bilingual-section {
+            background: var(--bg-light);
+            border-left: 4px solid var(--accent);
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+        }
+        
+        .korean {
+            color: var(--text);
+            margin-bottom: 15px;
+            line-height: 1.8;
+            padding-left: 10px;
+            border-left: 3px solid #4a90a4;
+        }
+        
+        .english {
+            color: #4a5568;
+            font-style: italic;
+            line-height: 1.8;
+            padding-left: 10px;
+            border-left: 3px solid #e07a5f;
+        }
+        
+        .context-card {
+            background: white;
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            padding: 20px;
+            margin: 20px 0;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        
+        .context-card h4 {
+            color: var(--accent);
+            margin-bottom: 12px;
+            font-size: 1.2em;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .icon {
+            font-size: 1.5em;
+        }
+        
+        .quiz-question {
+            background: white;
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            padding: 25px;
+            margin: 25px 0;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        
+        .quiz-question.answered-correct {
+            border-color: var(--success);
+            background: rgba(72, 187, 120, 0.05);
+        }
+        
+        .quiz-question.answered-wrong {
+            border-color: var(--danger);
+            background: rgba(245, 101, 101, 0.05);
+        }
+        
+        .question-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .question-number {
+            background: var(--primary);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.9em;
+        }
+        
+        .question-text {
+            font-size: 1.1em;
+            margin: 15px 0;
+            font-weight: 500;
+            line-height: 1.6;
+        }
+        
+        .options {
+            margin: 20px 0;
+        }
+        
+        .option {
+            background: var(--bg-light);
+            border: 2px solid var(--border);
+            border-radius: 8px;
+            padding: 15px;
+            margin: 10px 0;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+        }
+        
+        .option:hover {
+            background: #e6f2ff;
+            border-color: var(--secondary);
+            transform: translateX(5px);
+        }
+        
+        .option.selected {
+            background: #e6f2ff;
+            border-color: var(--primary);
+            font-weight: 600;
+        }
+        
+        .option.correct {
+            background: rgba(72, 187, 120, 0.1);
+            border-color: var(--success);
+            color: var(--success);
+        }
+        
+        .option.wrong {
+            background: rgba(245, 101, 101, 0.1);
+            border-color: var(--danger);
+            color: var(--danger);
+        }
+        
+        .option-label {
+            font-weight: 700;
+            min-width: 30px;
+        }
+        
+        .feedback {
+            margin-top: 15px;
+            padding: 15px;
+            border-radius: 8px;
+            display: none;
+        }
+        
+        .feedback.show {
+            display: block;
+            animation: slideDown 0.3s ease;
+        }
+        
+        @keyframes slideDown {
+            from { opacity: 0; max-height: 0; }
+            to { opacity: 1; max-height: 500px; }
+        }
+        
+        .feedback.correct {
+            background: rgba(72, 187, 120, 0.1);
+            border: 2px solid var(--success);
+            color: var(--success);
+        }
+        
+        .feedback.wrong {
+            background: rgba(245, 101, 101, 0.1);
+            border: 2px solid var(--danger);
+            color: var(--danger);
+        }
+        
+        .explanation {
+            margin-top: 10px;
+            padding-top: 10px;
+            border-top: 1px solid currentColor;
+            color: var(--text);
+            font-style: italic;
+        }
+        
+        .submit-btn {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 8px;
+            font-size: 1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.2);
+        }
+        
+        .submit-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+        
+        .score-display {
+            background: linear-gradient(135deg, var(--success) 0%, var(--secondary) 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 12px;
+            text-align: center;
+            margin: 30px 0;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        
+        .score-display h3 {
+            color: white;
+            font-size: 2em;
+            margin-bottom: 15px;
+        }
+        
+        .score-number {
+            font-size: 3em;
+            font-weight: 700;
+            margin: 20px 0;
+        }
+        
+        .metaarchitect-box {
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%);
+            border: 2px solid var(--primary);
+            border-radius: 12px;
+            padding: 20px;
+            margin: 25px 0;
+        }
+        
+        .metaarchitect-box h4 {
+            color: var(--primary);
+            margin-bottom: 12px;
+            font-size: 1.1em;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .coordinate {
+            background: white;
+            padding: 10px 15px;
+            border-radius: 6px;
+            margin: 8px 0;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9em;
+            border-left: 4px solid var(--accent);
+        }
+        
+        .navigation-footer {
+            background: var(--bg-light);
+            padding: 20px 30px;
+            border-top: 2px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .auto-save-indicator {
+            color: var(--success);
+            font-size: 0.9em;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        @media (max-width: 768px) {
+            body {
+                padding: 10px;
+            }
+            
+            .container {
+                border-radius: 8px;
+            }
+            
+            header h1 {
+                font-size: 1.5em;
+            }
+            
+            .content {
+                padding: 20px;
+            }
+            
+            .tabs {
+                padding: 0 15px;
+            }
+            
+            .tab {
+                padding: 12px 15px;
+                font-size: 0.9em;
+            }
+        }
+            
+        /* Language Toggle Controls */
+        .language-toggle-container {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1000;
+            background: white;
+            border-radius: 30px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            padding: 8px;
+            display: flex;
+            gap: 5px;
+        }
+        
+        .lang-btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.9em;
+            transition: all 0.3s ease;
+            background: #f7f7f7;
+            color: #666;
+        }
+        
+        .lang-btn:hover {
+            background: #e0e0e0;
+        }
+        
+        .lang-btn.active {
+            background: linear-gradient(135deg, #4a90a4 0%, #e07a5f 100%);
+            color: white;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+        }
+        
+        /* Language display states */
+        body.show-korean-only .english {
+            display: none !important;
+        }
+        
+        body.show-english-only .korean {
+            display: none !important;
+        }
+        
+        body.show-both .korean,
+        body.show-both .english {
+            display: block !important;
+        }
+        
+        @media (max-width: 768px) {
+            .language-toggle-container {
+                top: 10px;
+                right: 10px;
+                padding: 5px;
+            }
+            
+            .lang-btn {
+                padding: 8px 15px;
+                font-size: 0.8em;
+            }
+        }
+
+    </style>
+</head>
+<body class="show-both">
+    <!-- Language Toggle Controls -->
+    <div class="language-toggle-container">
+        <button class="lang-btn active" data-lang="both" onclick="switchLanguage('both')">
+            🌐 Both
+        </button>
+        <button class="lang-btn" data-lang="korean" onclick="switchLanguage('korean')">
+            🇰🇷 한국어
+        </button>
+        <button class="lang-btn" data-lang="english" onclick="switchLanguage('english')">
+            🇬🇧 English
+        </button>
+    </div>
+    
+
+    <div class="container">
+        <header>
+            <h1>Week 1: 물음이 온다 | Questions Come <span style="font-size: 0.5em; background: rgba(255,255,255,0.2); padding: 5px 15px; border-radius: 20px; margin-left: 15px;">한국어/English</span></h1>
+            <p>철학이란 무엇인가? | What is Philosophy?</p>
+
+            <div class="tab-buttons">
+                <button class="tab-button active" data-tab="lecture" onclick="switchTab(event, 'lecture')">📚 Lecture | 강의</button>
+                <button class="tab-button" data-tab="lesson1" onclick="switchTab(event, 'lesson1')">📖 Lesson 1-1 | 1-1강</button>
+                <button class="tab-button" data-tab="lesson2" onclick="switchTab(event, 'lesson2')">📖 Lesson 1-2 | 1-2강</button>
+                <button class="tab-button" data-tab="emic" onclick="switchTab(event, 'emic')">🎯 Emic Analysis | 에믹 분석</button>
+                <button class="tab-button" data-tab="themes" onclick="switchTab(event, 'themes')">💡 Core Themes | 핵심 주제</button>
+                <button class="tab-button" data-tab="historical" onclick="switchTab(event, 'historical')">🏛️ Historical | 역사적</button>
+                <button class="tab-button" data-tab="literary" onclick="switchTab(event, 'literary')">📖 Literary | 문학적</button>
+                <button class="tab-button" data-tab="cultural" onclick="switchTab(event, 'cultural')">🌍 Cultural | 문화적</button>
+                <button class="tab-button" data-tab="metaarchitect" onclick="switchTab(event, 'metaarchitect')">🗺️ MetaArchitect</button>
+                <button class="tab-button" data-tab="quiz" onclick="switchTab(event, 'quiz')">✅ Quiz | 퀴즈</button>
+            </div>
+
+
+            <p style="font-size: 0.9em; margin-top: 10px; opacity: 0.9;">Professor 손화철 (Son Hwa-chul)</p>
+        </header>
+        
+        <div class="progress-container">
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressBar">0%</div>
+            </div>
+        </div>
+        
+        <div class="tabs">
+            <button class="tab active" onclick="showTab('lecture')">📚 Lecture</button>
+            <button class="tab" onclick="showTab('historical')">🏛️ Historical Context</button>
+            <button class="tab" onclick="showTab('literary')">📖 Literary Context</button>
+            <button class="tab" onclick="showTab('cultural')">🌍 Cultural Context</button>
+            <button class="tab" onclick="showTab('metaarchitect')">🗺️ MetaArchitect Map</button>
+            <button class="tab" onclick="showTab('quiz')">✅ Quiz (10 Questions)</button>
+        </div>
+        
+        <div class="content">
+            <!-- Lecture Tab -->
+            <div id="lecture" class="tab-content active">
+                <h2>물음이 온다 | Questions Come</h2>
+                
+                <div class="bilingual-section">
+                    <div class="korean"><span style="font-size: 0.85em; color: #4a90a4; font-weight: 600; display: block; margin-bottom: 5px;">🇰🇷 한국어</span>
+                        <strong>핵심 질문:</strong> 왜 철학을 공부하는가? 나는 왜 여기에 있는가?
+                    </div>
+                    <div class="english"><span style="font-size: 0.85em; color: #e07a5f; font-weight: 600; display: block; margin-bottom: 5px;">🇬🇧 English</span>
+                        <strong>Core Questions:</strong> Why do we study philosophy? Why am I here?
+                    </div>
+                </div>
+                
+                <h3>1. 철학에 대한 일반적 오해들 | Common Misconceptions about Philosophy</h3>
+                
+                <div class="context-card">
+                    <h4><span class="icon">💭</span> 오해 #1: "배부른 사람들의 학문"</h4>
+                    <div class="korean"><span style="font-size: 0.85em; color: #4a90a4; font-weight: 600; display: block; margin-bottom: 5px;">🇰🇷 한국어</span>
+                        철학은 배부른 사람들이 하는 것이라는 인식이 있습니다. 실용적이지 않고 일상생활과 무관하다는 편견입니다.
+                    </div>
+                    <div class="english"><span style="font-size: 0.85em; color: #e07a5f; font-weight: 600; display: block; margin-bottom: 5px;">🇬🇧 English</span style="margin-top: 10px;">
+                        Philosophy is seen as a luxury for the well-fed—a pursuit disconnected from practical life and everyday concerns.
+                    </div>
+                </div>
+                
+                <div class="context-card">
+                    <h4><span class="icon">🤔</span> 오해 #2: "쓸데없는 생각"</h4>
+                    <div class="korean"><span style="font-size: 0.85em; color: #4a90a4; font-weight: 600; display: block; margin-bottom: 5px;">🇰🇷 한국어</span>
+                        별로 남는 것도 없는 쓸데없는 생각을 하는 것이 철학이라는 비판이 있습니다.
+                    </div>
+                    <div class="english"><span style="font-size: 0.85em; color: #e07a5f; font-weight: 600; display: block; margin-bottom: 5px;">🇬🇧 English</span style="margin-top: 10px;">
+                        Philosophy is criticized as useless thinking that yields no tangible results.
+                    </div>
+                </div>
+                
+                <div class="context-card">
+                    <h4><span class="icon">🔮</span> 오해 #3: "점쟁이의 학문"</h4>
+                    <div class="korean"><span style="font-size: 0.85em; color: #4a90a4; font-weight: 600; display: block; margin-bottom: 5px;">🇰🇷 한국어</span>
+                        교수님이 철학과에 들어갔을 때, 어떤 사람들은 "점을 치는 사람이 되려고 하느냐"고 물었습니다.
+                    </div>
+                    <div class="english"><span style="font-size: 0.85em; color: #e07a5f; font-weight: 600; display: block; margin-bottom: 5px;">🇬🇧 English</span style="margin-top: 10px;">
+                        When the professor entered the philosophy department, some people asked if he was going to become a fortune teller.
+                    </div>
+                </div>
+                
+                <div class="context-card">
+                    <h4><span class="icon">🧠</span> 오해 #4: "심오하고 어려운 것"</h4>
+                    <div class="korean"><span style="font-size: 0.85em; color: #4a90a4; font-weight: 600; display: block; margin-bottom: 5px;">🇰🇷 한국어</span>
+                        "철학은 심오하고 어려운 거야"라는 말은 종종 철학에 대한 거부감을 표현하는 방식입니다.
+                    </div>
+                    <div class="english"><span style="font-size: 0.85em; color: #e07a5f; font-weight: 600; display: block; margin-bottom: 5px;">🇬🇧 English</span style="margin-top: 10px;">
+                        The statement "Philosophy is profound and difficult" often expresses an aversion to philosophy rather than genuine appreciation.
+                    </div>
+                </div>
+                
+                <h3>2. 철학의 역설 | The Paradox of Philosophy</h3>
+                
+                <div class="bilingual-section">
+                    <div class="korean">
+                        그런데 이렇게 부정적인 생각들이 많은데도, <strong>철학은 항상 인류의 역사와 함께 있었습니다.</strong> 왜 그럴까요?
+                    </div>
+                    <div class="english">
+                        Despite all these negative perceptions, <strong>philosophy has always accompanied human history.</strong> Why is this?
+                    </div>
+                </div>
+                
+                <h3>3. 철학의 시작: 물음 자체 | The Beginning of Philosophy: The Question Itself</h3>
+                
+                <div class="context-card">
+                    <h4><span class="icon">❓</span> 메타적 성찰 | Meta-Reflection</h4>
+                    <div class="korean">
+                        <p>철학을 공부하기 전에 우리는 <strong>왜 철학을 공부해야 하는지</strong> 물어볼 필요가 있습니다.</p>
+                        <p style="margin-top: 10px;">그리고 <strong>바로 그 물음 자체가 이미 철학</strong>인지도 모릅니다.</p>
+                    </div>
+                    <div class="english" style="margin-top: 10px;">
+                        <p>Before studying philosophy, we need to ask <strong>why we should study philosophy</strong>.</p>
+                        <p style="margin-top: 10px;">And <strong>that very question itself may already be philosophy</strong>.</p>
+                    </div>
+                </div>
+                
+                <h3>4. 가장 기본적인 질문 | The Most Fundamental Question</h3>
+                
+                <div class="bilingual-section" style="border-left-color: var(--accent); border-width: 6px;">
+                    <div class="korean" style="font-size: 1.2em; font-weight: 600;">
+                        "여러분은 왜 여기에 계십니까?"
+                    </div>
+                    <div class="english" style="font-size: 1.1em; font-weight: 600;">
+                        "Why are you here?"
+                    </div>
+                </div>
+                
+                <div class="context-card">
+                    <h4><span class="icon">🎯</span> '여기'의 다층적 의미 | Multiple Meanings of 'Here'</h4>
+                    <div class="korean">
+                        <ul style="margin-left: 20px; margin-top: 10px;">
+                            <li>왜 이 강의실에 있는가?</li>
+                            <li>왜 한국에 있는가?</li>
+                            <li>왜 지구에 있는가?</li>
+                            <li>왜 존재하는가?</li>
+                        </ul>
+                    </div>
+                    <div class="english" style="margin-top: 10px;">
+                        <ul style="margin-left: 20px;">
+                            <li>Why am I in this classroom?</li>
+                            <li>Why am I in Korea?</li>
+                            <li>Why am I on Earth?</li>
+                            <li>Why do I exist?</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="bilingual-section" style="background: linear-gradient(135deg, rgba(224, 122, 95, 0.1) 0%, rgba(102, 126, 234, 0.1) 100%);">
+                    <div class="korean">
+                        <strong>결론:</strong> 철학은 삶의 가장 기본적인 물음에서 시작됩니다. "나는 왜 여기에 있는가?"라는 질문 자체가 철학의 여정의 시작입니다.
+                    </div>
+                    <div class="english">
+                        <strong>Conclusion:</strong> Philosophy begins with life's most fundamental questions. The very act of asking "Why am I here?" initiates the philosophical journey.
+                    </div>
+                </div>
+            </div>
+            
+            
+            <!-- Lesson 1-1 Tab -->
+            <div class="tab-content" id="lesson1" style="display: none;">
+                <h2>📖 Lesson 1-1: 물음이 온다 | Questions Come</h2>
+                
+                <div class="card">
+                    <h3>🎯 Lesson Overview | 강의 개요</h3>
+                    <div class="bilingual-section">
+                        <div class="korean">
+                            이 강의는 "왜 철학을 공부하는가?"라는 근본적인 질문으로 시작합니다. 손화철 교수는 다섯 가지 핵심 물음을 통해 철학의 본질을 탐구합니다.
+                        </div>
+                        <div class="english">
+                            This lecture begins with the fundamental question: "Why do we study philosophy?" Professor Son Hwa-chul explores the nature of philosophy through five core questions.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>1️⃣ The First Question | 첫 번째 물음</h3>
+                    <div class="bilingual-section" style="border-left-color: var(--accent); border-width: 6px;">
+                        <div class="korean">
+                            <strong>"여러분은 왜 여기에 계십니까?"</strong><br>
+                            이것은 인생의 가장 기본적인 물음입니다. "여기"는 다양하게 해석될 수 있습니다:
+                            <ul style="margin-left: 20px;">
+                                <li>왜 한국에 있는가?</li>
+                                <li>왜 지구에 있는가?</li>
+                                <li>왜 이 수업을 듣고 있는가?</li>
+                                <li>왜 이 교실에 있는가?</li>
+                            </ul>
+                        </div>
+                        <div class="english">
+                            <strong>"Why are you here?"</strong><br>
+                            This is life's most fundamental question. "Here" can be interpreted in various ways:
+                            <ul style="margin-left: 20px;">
+                                <li>Why am I in Korea?</li>
+                                <li>Why am I on Earth?</li>
+                                <li>Why am I taking this class?</li>
+                                <li>Why am I in this classroom?</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>2️⃣ Who Does Philosophy? | 누가 철학을 하는가?</h3>
+                    <div class="bilingual-section">
+                        <div class="korean">
+                            <strong>답: 모든 사람이 철학을 합니다.</strong><br><br>
+                            "나는 왜 여기에 있는가?"라는 물음은 철학에서 굉장히 기본적이고 중요한 물음입니다. 이런 물음을 묻고 답하려 애쓰는 사람들은 모두 넓은 의미에서 철학하는 사람들입니다. 삶의 기본적인 물음들을 묻지 않는 사람은 없기 때문입니다.
+                        </div>
+                        <div class="english">
+                            <strong>Answer: Everyone does philosophy.</strong><br><br>
+                            "Why am I here?" is one of philosophy's most fundamental and important questions. Those who ask and struggle to answer such questions are all, in a broad sense, doing philosophy. There is no one who doesn't ask life's basic questions.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>3️⃣ Why Does Everyone Do Philosophy? | 왜 모두가 철학을 하는가?</h3>
+                    <div class="bilingual-section">
+                        <div class="korean">
+                            <strong>답: 물음이 오기 때문입니다.</strong><br><br>
+                            우리가 원해서 묻는 것이 아닙니다. 생각하고 싶지 않아도, 원하지 않아도 그 물음이 옵니다. 특히 인생이 불편할 때 이런 물음이 우리에게 와서 우리를 괴롭힙니다. 사람은 꼭 이유를 알고 싶어하는 습성이 있기 때문에, 어느 문화에 속해 있든지 사람들은 "왜"라고 묻습니다.
+                        </div>
+                        <div class="english">
+                            <strong>Answer: Because the questions come to us.</strong><br><br>
+                            We don't ask because we want to. Even if we don't want to think about them, the questions come. Especially when life becomes uncomfortable, these questions come and trouble us. Humans have an innate desire to know "why," so regardless of culture, people ask "why."
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>4️⃣ Why Learn Philosophy If Everyone Does It? | 모두가 하는데 왜 배우는가?</h3>
+                    <div class="bilingual-section">
+                        <div class="korean">
+                            <strong>답: 잘 묻고 잘 답하기 위해서입니다.</strong><br><br>
+                            <strong>두 가지 이유:</strong>
+                            <ol style="margin-left: 20px;">
+                                <li><strong>잘 묻기 위해서</strong> - 어떤 사람은 물음을 회피하고("난 복잡한 생각이 싫어"), 어떤 사람은 스스로를 속입니다(대학입학, 취업, 노후준비를 진정한 삶의 목표인 것처럼 설정). 이렇게 자기 스스로를 속이는 사람은 결국 깊은 공허함에 빠질 수밖에 없습니다.</li>
+                                <li><strong>잘 답하기 위해서</strong> - 차근차근 생각하고, 논리적으로 생각하며, 사태의 다른 측면을 제대로 파악해서 좋은 답을 내기 위해서입니다.</li>
+                            </ol>
+                        </div>
+                        <div class="english">
+                            <strong>Answer: To ask well and answer well.</strong><br><br>
+                            <strong>Two reasons:</strong>
+                            <ol style="margin-left: 20px;">
+                                <li><strong>To ask well</strong> - Some people avoid the questions ("I don't like complicated thinking"), while others deceive themselves (setting college admission, employment, or retirement preparation as if they were true life goals). Those who deceive themselves ultimately fall into deep emptiness.</li>
+                                <li><strong>To answer well</strong> - To think step by step, think logically, and properly grasp different aspects of situations to reach good answers.</li>
+                            </ol>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>5️⃣ How to Learn Philosophy? | 어떻게 철학을 배우는가?</h3>
+                    <div class="bilingual-section">
+                        <div class="korean">
+                            <strong>답: 철학의 역사를 공부하는 것입니다.</strong><br><br>
+                            철학의 역사를 통해서 사람들이 지금까지 물어봤던 근본적인 물음들을 다시 공부하고, 그 물음들에 대해 생각하는 것을 통해 내가 스스로 물어야 할 것들을 묻는 연습을 합니다.<br><br>
+                            과거의 철학자들이 무엇을 묻고 어떻게 대답했는지를 보는 것이 중요합니다. 그들의 대답을 통해 지혜와 통찰을 얻기도 하고, 내가 도출한 대답과 비교해 보기도 합니다. 그러나 <strong>더 중요한 것은 그 물음에 대한 자세를 배우는 것</strong>입니다. 철학의 이론들은 시간이 지나면 잊어버리겠지만, 물음을 던지고 고민하는 자세는 우리 몸과 마음에 남아 있게 될 것입니다.
+                        </div>
+                        <div class="english">
+                            <strong>Answer: By studying the history of philosophy.</strong><br><br>
+                            Through the history of philosophy, we re-study the fundamental questions people have asked until now, and by thinking about those questions, we practice asking the things we ourselves need to ask.<br><br>
+                            It's important to see what past philosophers asked and how they answered. Through their answers, we gain wisdom and insight, and compare them with our own conclusions. However, <strong>what's more important is learning the attitude toward questioning itself</strong>. We may forget philosophical theories over time, but the attitude of posing questions and wrestling with them will remain in our bodies and minds.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card" style="background: linear-gradient(135deg, rgba(224, 122, 95, 0.1) 0%, rgba(102, 126, 234, 0.1) 100%);">
+                    <h3>🎓 Key Insight | 핵심 통찰</h3>
+                    <div class="bilingual-section">
+                        <div class="korean">
+                            철학은 삶의 가장 기본적인 물음에서 시작됩니다. "나는 왜 여기에 있는가?"라는 질문 자체가 철학의 여정의 시작입니다. 이 물음은 우리에게 오며, 우리는 이 물음에 정직하게 응답하는 법을 배워야 합니다.
+                        </div>
+                        <div class="english">
+                            Philosophy begins with life's most fundamental questions. The question "Why am I here?" itself is the beginning of the philosophical journey. This question comes to us, and we must learn to respond to it honestly.
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+            <!-- Lesson 1-2 Tab -->
+            <div class="tab-content" id="lesson2" style="display: none;">
+                <h2>📖 Lesson 1-2: 반성적 사고와 비판적 사고 | Reflective and Critical Thinking</h2>
+                
+                <div class="card">
+                    <h3>🎯 Lesson Overview | 강의 개요</h3>
+                    <div class="bilingual-section">
+                        <div class="korean">
+                            철학을 정의하기보다, 철학적 사유가 가지는 두 가지 특징을 살펴봅니다: <strong>반성적 사고</strong>와 <strong>비판적 사고</strong>입니다.
+                        </div>
+                        <div class="english">
+                            Rather than defining philosophy, we examine two characteristics of philosophical thinking: <strong>reflective thinking</strong> and <strong>critical thinking</strong>.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>1️⃣ Reflective Thinking | 반성적 사고</h3>
+                    <div class="bilingual-section" style="border-left-color: #4a90a4; border-width: 6px;">
+                        <div class="korean">
+                            <strong>반성(反省)</strong> = "되돌아 생각한다" 혹은 "스스로 비추어 생각한다"<br>
+                            영어: Reflective thinking<br><br>
+                            
+                            <strong>핵심 능력: 나의 생각을 다시 생각할 수 있는 능력</strong><br><br>
+                            
+                            우리는 한 번에 여러 가지 생각을 동시에 할 수 있습니다. 더 놀라운 것은 <strong>내가 생각하는 것을 생각하는 능력</strong>입니다. 즉, 내가 어떤 생각을 하다가, 바로 그 생각을 하고 있다는 생각을 할 수 있습니다.<br><br>
+                            
+                            <strong>예시:</strong>
+                            <ul style="margin-left: 20px;">
+                                <li>"아, 내가 어제 친구와 나눈 이야기에 대해 생각하고 있구나"</li>
+                                <li>내가 생각 몇 개를 했는지를 셀 수 있음</li>
+                                <li>생각에 층이 져서 몇 단계로 생각할 수 있음</li>
+                            </ul>
+                        </div>
+                        <div class="english">
+                            <strong>Reflection (反省)</strong> = "to think back" or "to think by reflecting on oneself"<br>
+                            Korean: 반성적 사고<br><br>
+                            
+                            <strong>Core Ability: The ability to think about one's own thinking</strong><br><br>
+                            
+                            We can think several things simultaneously. Even more remarkably, we have <strong>the ability to think about what we're thinking</strong>. That is, while thinking about something, we can also think about the fact that we're thinking about it.<br><br>
+                            
+                            <strong>Examples:</strong>
+                            <ul style="margin-left: 20px;">
+                                <li>"Oh, I'm thinking about the conversation I had with my friend yesterday"</li>
+                                <li>Counting how many thoughts I've had</li>
+                                <li>Thinking in multiple layers</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>🔄 Reflective vs. Reactive Thinking | 반성적 vs. 반응적 사고</h3>
+                    <div class="bilingual-section">
+                        <div class="korean">
+                            <strong>반응적 사고 (Reactive Thinking)</strong><br>
+                            • 외부의 자극에 반응하는 것<br>
+                            • 동물들도 하는 사고 방식<br>
+                            • 예: 배가 고프면 밥 먹어야겠다, 화장실이 가고 싶으면 화장실에 가야겠다<br>
+                            • 사람도 많은 경우 반응적으로 사고함<br><br>
+                            
+                            <strong>반성적 사고 (Reflective Thinking)</strong><br>
+                            • 자기 생각을 다시 생각하는 능력<br>
+                            • 인간만의 특별한 능력<br>
+                            • 특별한 일이 생길 때 발휘됨<br>
+                            • 예: 아이돌 노래 - "사랑이 떠나가도 밥만 잘 먹더라. 죽는 것도 아니더라"<br>
+                            &nbsp;&nbsp;→ 사랑이 떠났는데 배가 고프다는 사실에 대한 반성적 사고<br><br>
+                            
+                            <strong style="color: var(--accent);">⚠️ 중요: 반성적 사고라고 해서 다 철학이 되는 것은 아닙니다!</strong>
+                        </div>
+                        <div class="english">
+                            <strong>Reactive Thinking</strong><br>
+                            • Responding to external stimuli<br>
+                            • A mode of thinking animals also use<br>
+                            • Example: When hungry, thinking "I should eat"; when needing restroom, thinking "I should go"<br>
+                            • Humans also often think reactively<br><br>
+                            
+                            <strong>Reflective Thinking</strong><br>
+                            • The ability to think about one's own thoughts<br>
+                            • A uniquely human ability<br>
+                            • Activated when something special happens<br>
+                            • Example: Idol song - "Even though love left, I still eat well. It's not like I'm dying"<br>
+                            &nbsp;&nbsp;→ Reflective thinking about the fact that one is hungry despite love leaving<br><br>
+                            
+                            <strong style="color: var(--accent);">⚠️ Important: Not all reflective thinking is philosophy!</strong>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>2️⃣ Critical Thinking | 비판적 사고</h3>
+                    <div class="bilingual-section" style="border-left-color: #e07a5f; border-width: 6px;">
+                        <div class="korean">
+                            <strong>비판(批判)</strong> = 당연하게 여기는 것에 대해서 한번 의심을 해 보고 다시 물어본다<br>
+                            영어: Critical thinking<br><br>
+                            
+                            <strong>핵심: 평소에 당연하게 받아들이고 있는 것에 대해서 "과연 그러한가?"라고 묻는 것</strong><br><br>
+                            
+                            <strong>예시:</strong>
+                            <ul style="margin-left: 20px;">
+                                <li>데카르트: 내가 눈으로 보는 것이 혹시 꿈이 아닌지 의심</li>
+                                <li>뉴턴: 사과가 떨어지는 것을 당연하게 보지 않고 "왜 떨어지는가?" 물음</li>
+                                <li>호기심도 비판적 사고의 일부</li>
+                            </ul><br>
+                            
+                            <strong>효과:</strong> 당연하게 여기는 것을 묻는 것을 통해 새로운 지식이 생겨남
+                        </div>
+                        <div class="english">
+                            <strong>Critical (批判)</strong> = To doubt and re-question what is taken for granted<br>
+                            Korean: 비판적 사고<br><br>
+                            
+                            <strong>Core: Asking "Is that really so?" about what we usually accept without question</strong><br><br>
+                            <strong>Examples:</strong>
+                            <ul style="margin-left: 20px;">
+                                <li>Descartes: Doubting whether what he sees might be a dream</li>
+                                <li>Newton: Not taking the falling apple for granted, asking "Why does it fall?"</li>
+                                <li>Curiosity is also part of critical thinking</li>
+                            </ul><br>
+                            
+                            <strong>Effect:</strong> New knowledge emerges through questioning what is taken for granted
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>🔄 Critical vs. Mythical Thinking | 비판적 vs. 신화적 사고</h3>
+                    <div class="bilingual-section">
+                        <div class="korean">
+                            <strong>신화적 사고 (Mythical Thinking)</strong><br>
+                            • 주어진 상황을 아무런 의심없이 그대로 받아들이는 태도<br>
+                            • 아무 근거도 없는데 그냥 그대로 믿는 것<br>
+                            • 예: 해와 달 이야기 - 오빠와 여동생이 하늘로 올라가서 해와 달이 되었다는 전설을 그대로 믿음<br><br>
+                            
+                            <strong>현대의 신화적 사고:</strong><br>
+                            오늘날에도 우리는 검증되지 않은 믿음을 받아들입니다:
+                            <ul style="margin-left: 20px;">
+                                <li>"돈이 많으면 행복할 거야"</li>
+                                <li>"권력이 커지면 기분이 좋을 거야"</li>
+                                <li>"영어를 잘 하면 성공할 거야"</li>
+                                <li>"과외를 시키면 천재가 될 거야"</li>
+                            </ul>
+                            많은 경우, 우리는 그런 생각들을 믿을 뿐 아니라 믿고 싶어합니다.<br><br>
+                            
+                            <strong style="color: var(--accent);">⚠️ 중요: 비판적 사고라고 해서 다 철학이 되는 것은 아닙니다!</strong>
+                        </div>
+                        <div class="english">
+                            <strong>Mythical Thinking</strong><br>
+                            • Accepting given situations without any doubt<br>
+                            • Believing something without any basis<br>
+                            • Example: Sun and Moon story - Believing the legend that a brother and sister became the sun and moon<br><br>
+                            
+                            <strong>Modern Mythical Thinking:</strong><br>
+                            Today we still accept unverified beliefs:
+                            <ul style="margin-left: 20px;">
+                                <li>"If I have money, I'll be happy"</li>
+                                <li>"If I have power, I'll feel good"</li>
+                                <li>"If I speak English well, I'll succeed"</li>
+                                <li>"If I get tutoring, I'll become a genius"</li>
+                            </ul>
+                            Often, we not only believe these thoughts but want to believe them.<br><br>
+                            
+                            <strong style="color: var(--accent);">⚠️ Important: Not all critical thinking is philosophy!</strong>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card" style="background: linear-gradient(135deg, rgba(74, 144, 164, 0.1) 0%, rgba(224, 122, 95, 0.1) 100%);">
+                    <h3>🎓 Key Insight | 핵심 통찰</h3>
+                    <div class="bilingual-section">
+                        <div class="korean">
+                            철학은 <strong>반성적 사고</strong>이고 <strong>비판적 사고</strong>입니다. 그러나 반성적 사고나 비판적 사고라고 해서 모두 철학이 되는 것은 아니고, 그 일부가 철학에 해당한다고 해야 합니다. 반성적 사고를 통해 우리는 우리 자신의 생각을 들여다볼 수 있고, 비판적 사고를 통해 우리는 당연하게 여기던 것들을 재검토할 수 있습니다.
+                        </div>
+                        <div class="english">
+                            Philosophy is <strong>reflective thinking</strong> and <strong>critical thinking</strong>. However, not all reflective or critical thinking becomes philosophy—only some of it qualifies. Through reflective thinking, we can examine our own thoughts, and through critical thinking, we can re-examine what we've taken for granted.
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+            <!-- Emic Analysis Tab -->
+            <div class="tab-content" id="emic" style="display: none;">
+                <h2>🎯 Emic Analysis | 에믹 분석</h2>
+                
+                <div class="card">
+                    <h3>🎭 Philosopher's Emic Perspective | 철학자의 에믹 관점</h3>
+                    <div class="bilingual-section">
+                        <div class="korean">
+                            <strong>손화철 교수의 내부자 관점 (Professor's Inside View)</strong><br><br>
+                            
+                            <strong>1. 위치적 특성 (Positional Characteristics):</strong><br>
+                            • 한국의 기독교 대학교(한동대)에서 서양철학을 가르치는 학자<br>
+                            • 서양 철학 전공자로서 한국 학생들에게 철학을 소개하는 중재자 역할<br>
+                            • 철학을 "어려운 것"이 아니라 "모두가 하고 있는 것"으로 재정의하려는 시도<br><br>
+                            
+                            <strong>2. 교육적 전략 (Pedagogical Strategy):</strong><br>
+                            • 철학에 대한 일반적인 오해들을 먼저 인정하고 다룸<br>
+                            • 정의(definition)보다 특징(characteristics)으로 접근<br>
+                            • 추상적 개념을 구체적 경험(사랑의 이별, 배고픔)으로 설명<br>
+                            • 학생들의 실존적 질문("나는 왜 여기에 있는가?")을 출발점으로 삼음<br><br>
+                            
+                            <strong>3. 철학관 (View of Philosophy):</strong><br>
+                            • 철학은 엘리트의 전유물이 아니라 모든 사람의 활동<br>
+                            • 철학의 가치는 이론보다 "자세"에 있음<br>
+                            • "물음이 온다" - 철학은 우리가 선택하는 것이 아니라 우리에게 오는 것<br>
+                            • 역사를 통한 학습: 과거 철학자들의 물음과 대답에서 배움
+                        </div>
+                        <div class="english">
+                            <strong>Professor Son Hwa-chul's Inside View</strong><br><br>
+                            
+                            <strong>1. Positional Characteristics:</strong><br>
+                            • Scholar teaching Western philosophy at a Christian university (Handong) in Korea<br>
+                            • Acts as mediator introducing philosophy to Korean students as a Western philosophy specialist<br>
+                            • Attempts to redefine philosophy not as "something difficult" but as "something everyone does"<br><br>
+                            
+                            <strong>2. Pedagogical Strategy:</strong><br>
+                            • First acknowledges and addresses common misconceptions about philosophy<br>
+                            • Approaches through characteristics rather than definition<br>
+                            • Explains abstract concepts through concrete experiences (breakup, hunger)<br>
+                            • Uses students' existential questions ("Why am I here?") as starting point<br><br>
+                            
+                            <strong>3. View of Philosophy:</strong><br>
+                            • Philosophy is not the elite's privilege but everyone's activity<br>
+                            • Philosophy's value lies in "attitude" rather than theories<br>
+                            • "Questions come" - Philosophy is not what we choose but what comes to us<br>
+                            • Learning through history: Learning from past philosophers' questions and answers
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>👥 Lecture's Emic Perspective | 강의의 에믹 관점</h3>
+                    <div class="bilingual-section">
+                        <div class="korean">
+                            <strong>강의 내부의 구조와 논리 (Internal Structure and Logic)</strong><br><br>
+                            
+                            <strong>1. 수사적 구조 (Rhetorical Structure):</strong><br>
+                            • <strong>부정에서 긍정으로의 전환</strong>: 철학에 대한 부정적 인식 → 모두가 철학을 한다<br>
+                            • <strong>역설의 사용</strong>: 쓸모없어 보이지만 모두가 한다<br>
+                            • <strong>다섯 가지 물음의 연쇄</strong>: 각 물음이 다음 물음을 자연스럽게 유도<br>
+                            • <strong>구체적 예시의 활용</strong>: 손가락 딱 소리, 아이돌 노래 가사, 해와 달 이야기<br><br>
+                            
+                            <strong>2. 논증의 흐름 (Argumentative Flow):</strong><br>
+                            <em>Lesson 1-1:</em><br>
+                            철학에 대한 오해 인정 → 가장 기본적인 물음 제시 → 모두가 철학함을 논증 → 물음이 오는 현상 설명 → 제대로 묻고 답하기 위해 배워야 함 → 역사를 통한 학습 방법 제시<br><br>
+                            
+                            <em>Lesson 1-2:</em><br>
+                            철학 정의의 어려움 인정 → 특징으로 접근 결정 → 반성적 사고 설명 (반응적 사고와 대비) → 비판적 사고 설명 (신화적 사고와 대비) → 두 특징의 한계 명시<br><br>
+                            
+                            <strong>3. 내재적 가치관 (Inherent Values):</strong><br>
+                            • <strong>진정성(Authenticity)</strong>: 자기기만을 경계, 진정한 물음을 강조<br>
+                            • <strong>겸손(Humility)</strong>: "물음이 온다"는 표현에서 인간의 수동성 인정<br>
+                            • <strong>보편성(Universality)</strong>: 철학은 특정 집단이 아닌 모든 사람의 것<br>
+                            • <strong>실존적 연관성(Existential Relevance)</strong>: 철학과 삶의 불가분성<br><br>
+                            
+                            <strong>4. 암묵적 전제 (Implicit Presuppositions):</strong><br>
+                            • 물음은 인간 본성의 일부이다<br>
+                            • 자기기만과 허위의식은 극복되어야 한다<br>
+                            • 태도는 내용보다 더 지속적인 가치를 지닌다<br>
+                            • 역사적 대화를 통해 더 나은 물음과 답을 찾을 수 있다
+                        </div>
+                        <div class="english">
+                            <strong>Internal Structure and Logic of the Lecture</strong><br><br>
+                            
+                            <strong>1. Rhetorical Structure:</strong><br>
+                            • <strong>Transformation from negative to positive</strong>: Negative perceptions of philosophy → Everyone does philosophy<br>
+                            • <strong>Use of paradox</strong>: Seems useless but everyone does it<br>
+                            • <strong>Chain of five questions</strong>: Each question naturally leads to the next<br>
+                            • <strong>Use of concrete examples</strong>: Finger snapping, idol song lyrics, Sun and Moon story<br><br>
+                            
+                            <strong>2. Argumentative Flow:</strong><br>
+                            <em>Lesson 1-1:</em><br>
+                            Acknowledging misconceptions about philosophy → Presenting most fundamental question → Arguing everyone does philosophy → Explaining phenomenon of questions coming → Need to learn to ask and answer properly → Proposing historical learning method<br><br>
+                            
+                            <em>Lesson 1-2:</em><br>
+                            Acknowledging difficulty of defining philosophy → Deciding to approach through characteristics → Explaining reflective thinking (contrasted with reactive) → Explaining critical thinking (contrasted with mythical) → Specifying limitations of both characteristics<br><br>
+                            
+                            <strong>3. Inherent Values:</strong><br>
+                            • <strong>Authenticity</strong>: Warning against self-deception, emphasizing genuine questioning<br>
+                            • <strong>Humility</strong>: Acknowledging human passivity in "questions come to us"<br>
+                            • <strong>Universality</strong>: Philosophy belongs to everyone, not specific groups<br>
+                            • <strong>Existential Relevance</strong>: Inseparability of philosophy and life<br><br>
+                            
+                            <strong>4. Implicit Presuppositions:</strong><br>
+                            • Questioning is part of human nature<br>
+                            • Self-deception and false consciousness must be overcome<br>
+                            • Attitude holds more lasting value than content<br>
+                            • Better questions and answers can be found through historical dialogue
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+            <!-- Core Themes Tab -->
+            <div class="tab-content" id="themes" style="display: none;">
+                <h2>💡 Core Themes and Concepts | 핵심 주제와 개념</h2>
+                
+                <div class="card">
+                    <h3>🌟 Theme 1: The Coming of Questions | 물음이 온다</h3>
+                    <div class="bilingual-section" style="border-left-color: #4a90a4; border-width: 6px;">
+                        <div class="korean">
+                            <strong>핵심 개념: 물음의 수동성과 불가피성</strong><br><br>
+                            
+                            철학의 시작은 우리의 선택이 아닙니다. 물음은 우리에게 "옵니다." 이 표현은 인간의 철학적 경험의 핵심을 포착합니다:<br><br>
+                            
+                            <strong>• 수동성 (Passivity):</strong> 우리가 원해서 묻는 것이 아니라, 물음이 우리에게 온다<br>
+                            <strong>• 불가피성 (Inevitability):</strong> 피할 수 없는 물음, 특히 삶이 불편할 때<br>
+                            <strong>• 보편성 (Universality):</strong> 모든 문화, 모든 사람에게 오는 물음<br>
+                            <strong>• 실존적 압박 (Existential Pressure):</strong> 물음은 우리를 "괴롭힙니다"<br><br>
+                            
+                            <strong>MetaArchitect 연결:</strong><br>
+                            이것은 <strong>MDHC의 Movement</strong>와 연결됩니다. 물음이 오는 것은 정적(static) 상태에서 동적(dynamic) 상태로의 전환입니다. 우리는 물음에 의해 움직이게 되며, 이 움직임은 우리의 의지와 무관하게 일어납니다.
+                        </div>
+                        <div class="english">
+                            <strong>Core Concept: Passivity and Inevitability of Questions</strong><br><br>
+                            
+                            Philosophy's beginning is not our choice. Questions "come to us." This expression captures the essence of human philosophical experience:<br><br>
+                            
+                            <strong>• Passivity:</strong> Questions come to us rather than us seeking them<br>
+                            <strong>• Inevitability:</strong> Unavoidable questions, especially when life becomes uncomfortable<br>
+                            <strong>• Universality:</strong> Questions that come to all cultures, all people<br>
+                            <strong>• Existential Pressure:</strong> Questions "trouble us"<br><br>
+                            
+                            <strong>MetaArchitect Connection:</strong><br>
+                            This connects to <strong>Movement in MDHC</strong>. The coming of questions represents a transition from static to dynamic state. We are moved by questions, and this movement occurs independent of our will.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>🎯 Theme 2: "Where Are You?" vs. "What Are You?" | "어디에?" vs. "무엇인?"</h3>
+                    <div class="bilingual-section" style="border-left-color: #e07a5f; border-width: 6px;">
+                        <div class="korean">
+                            <strong>핵심 개념: 공간적-관계적 정체성</strong><br><br>
+                            
+                            손 교수가 제기하는 가장 근본적인 물음은 "여러분은 왜 여기에 계십니까?"입니다. 이 물음의 구조가 중요합니다:<br><br>
+                            
+                            <strong>• "여기" (Here)의 다층적 의미:</strong><br>
+                            &nbsp;&nbsp;- 물리적 공간: 이 교실, 한국, 지구<br>
+                            &nbsp;&nbsp;- 실존적 공간: 이 삶, 이 관계, 이 시점<br>
+                            &nbsp;&nbsp;- 사회적 공간: 이 수업, 이 학교, 이 공동체<br><br>
+                            
+                            <strong>• "왜" (Why)의 다층적 의미:</strong><br>
+                            &nbsp;&nbsp;- 원인: 무엇이 나를 여기에 두었는가?<br>
+                            &nbsp;&nbsp;- 목적: 내가 여기서 이루어야 할 것은 무엇인가?<br>
+                            &nbsp;&nbsp;- 의미: 내가 여기 있는 것이 어떤 의미를 지니는가?<br><br>
+                            
+                            <strong>MetaArchitect 연결:</strong><br>
+                            이것은 정확히 <strong>2×2 Space Matrix</strong>의 핵심입니다. 정체성은 "내가 무엇인가" (본질론적, ontological)가 아니라 "내가 어디에 있는가" (공간적-관계적, spatial-relational)로 정의됩니다. <br><br>
+                            
+                            Genesis 3:9의 하나님의 질문을 상기시킵니다: "네가 어디 있느냐?" (Where are you?)
+                        </div>
+                        <div class="english">
+                            <strong>Core Concept: Spatial-Relational Identity</strong><br><br>
+                            
+                            Professor Son's most fundamental question is "Why are you here?" The structure of this question is significant:<br><br>
+                            
+                            <strong>• Multi-layered meaning of "Here":</strong><br>
+                            &nbsp;&nbsp;- Physical space: This classroom, Korea, Earth<br>
+                            &nbsp;&nbsp;- Existential space: This life, this relationship, this moment<br>
+                            &nbsp;&nbsp;- Social space: This class, this school, this community<br><br>
+                            
+                            <strong>• Multi-layered meaning of "Why":</strong><br>
+                            &nbsp;&nbsp;- Cause: What placed me here?<br>
+                            &nbsp;&nbsp;- Purpose: What should I accomplish here?<br>
+                            &nbsp;&nbsp;- Meaning: What significance does my being here hold?<br><br>
+                            
+                            <strong>MetaArchitect Connection:</strong><br>
+                            This is precisely the core of the <strong>2×2 Space Matrix</strong>. Identity is defined not by "what I am" (ontological/essentialist) but by "where I am" (spatial-relational).<br><br>
+                            
+                            This echoes God's question in Genesis 3:9: "Where are you?"
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>🔄 Theme 3: Reflective Consciousness | 반성적 의식</h3>
+                    <div class="bilingual-section">
+                        <div class="korean">
+                            <strong>핵심 개념: 사고에 대한 사고</strong><br><br>
+                            
+                            반성적 사고는 철학의 고유한 특징입니다. 이것은 단순히 "생각하기"가 아니라 "생각에 대해 생각하기"입니다:<br><br>
+                            
+                            <strong>층위적 구조 (Layered Structure):</strong><br>
+                            • 1차 수준: 생각하기 (thinking)<br>
+                            • 2차 수준: 내가 생각하고 있다는 것을 생각하기 (thinking about thinking)<br>
+                            • 3차 수준: 내가 생각하고 있다는 것을 생각하고 있다는 것을 생각하기 (meta-meta-cognition)<br><br>
+                            
+                            <strong>인간성의 표지 (Mark of Humanity):</strong><br>
+                            손 교수는 "반성적이 되는 그 순간 때문에 우리는 인간"이라고 말합니다. 이것은:<br>
+                            • 동물과 인간의 구분점<br>
+                            • 철학의 계기가 생기는 순간<br>
+                            • "물음이 오는" 순간과 동일<br><br>
+                            
+                            <strong>실존적 촉발 (Existential Trigger):</strong><br>
+                            반성적 사고는 "삶에 어떤 특별한 일이 생길 때" 발동됩니다. 예: "사랑이 떠났는데 왜 배가 고픈가?"<br><br>
+                            
+                            <strong>MetaArchitect 연결:</strong><br>
+                            이것은 <strong>7×3 Matrix의 Transitional Layer</strong>와 연결됩니다. Emic (내부적 경험)에서 Etic (외부적 관찰)으로 이동하는 것이 반성적 사고입니다.
+                        </div>
+                        <div class="english">
+                            <strong>Core Concept: Thinking About Thinking</strong><br><br>
+                            
+                            Reflective thinking is philosophy's distinctive characteristic. It's not simply "thinking" but "thinking about thinking":<br><br>
+                            
+                            <strong>Layered Structure:</strong><br>
+                            • 1st level: Thinking<br>
+                            • 2nd level: Thinking about the fact that I'm thinking<br>
+                            • 3rd level: Thinking about thinking about thinking (meta-meta-cognition)<br><br>
+                            
+                            <strong>Mark of Humanity:</strong><br>
+                            Professor Son states "We are human because of that moment of becoming reflective." This is:<br>
+                            • The point of distinction between animals and humans<br>
+                            • The moment philosophy's occasion arises<br>
+                            • Identical to the moment "questions come"<br><br>
+                            
+                            <strong>Existential Trigger:</strong><br>
+                            Reflective thinking is activated "when something special happens in life." Example: "Why am I hungry when love has left?"<br><br>
+                            
+                            <strong>MetaArchitect Connection:</strong><br>
+                            This connects to the <strong>Transitional Layer in the 7×3 Matrix</strong>. Moving from Emic (internal experience) to Etic (external observation) is reflective thinking.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>❓ Theme 4: Critical Questioning | 비판적 물음</h3>
+                    <div class="bilingual-section">
+                        <div class="korean">
+                            <strong>핵심 개념: 당연함에 대한 의심</strong><br><br>
+                            
+                            비판적 사고는 "당연하게 여기는 것"(taken for granted)을 다시 묻는 것입니다. 이것은:<br><br>
+                            
+                            <strong>인식론적 겸손 (Epistemological Humility):</strong><br>
+                            • 우리가 "안다"고 생각하는 것을 재검토<br>
+                            • 데카르트의 의심: 이것이 꿈이 아닌가?<br>
+                            • 감각의 신뢰성 문제 제기<br><br>
+                            
+                            <strong>신화적 사고와의 대비:</strong><br>
+                            • 신화적: "그저 그렇다"고 받아들임<br>
+                            • 비판적: "정말 그런가?"라고 묻음<br><br>
+                            
+                            <strong>현대적 신화들:</strong><br>
+                            손 교수는 현대에도 신화적 사고가 존재한다고 지적합니다:<br>
+                            • "돈이 많으면 행복할 거야"<br>
+                            • "권력이 커지면 기분이 좋을 거야"<br>
+                            • "영어를 잘 하면 성공할 거야"<br><br>
+                            
+                            이런 믿음들은 검증되지 않았지만 우리는 "믿을 뿐 아니라 믿고 싶어합니다."<br><br>
+                            
+                            <strong>MetaArchitect 연결:</strong><br>
+                            이것은 <strong>Justice/Non-Harm Filter</strong>와 연결됩니다. 당연시되는 것들 중 많은 것이 실제로는 불의를 유지하는 구조일 수 있습니다.
+                        </div>
+                        <div class="english">
+                            <strong>Core Concept: Doubting the Taken-for-Granted</strong><br><br>
+                            
+                            Critical thinking means re-questioning what is "taken for granted." This involves:<br><br>
+                            
+                            <strong>Epistemological Humility:</strong><br>
+                            • Re-examining what we "think" we know<br>
+                            • Descartes' doubt: Might this be a dream?<br>
+                            • Questioning the reliability of senses<br><br>
+                            
+                            <strong>Contrast with Mythical Thinking:</strong><br>
+                            • Mythical: Accepts "just because"<br>
+                            • Critical: Asks "Is that really so?"<br><br>
+                            
+                            <strong>Modern Myths:</strong><br>
+                            Professor Son notes mythical thinking persists today:<br>
+                            • "If I have money, I'll be happy"<br>
+                            • "If I have power, I'll feel good"<br>
+                            • "If I speak English well, I'll succeed"<br><br>
+                            
+                            These beliefs are unverified, yet we "not only believe them but want to believe them."<br><br>
+                            
+                            <strong>MetaArchitect Connection:</strong><br>
+                            This connects to the <strong>Justice/Non-Harm Filter</strong>. Many taken-for-granted assumptions may actually be structures maintaining injustice.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>🎭 Theme 5: Self-Deception and Authenticity | 자기기만과 진정성</h3>
+                    <div class="bilingual-section">
+                        <div class="korean">
+                            <strong>핵심 개념: 회피와 직면</strong><br><br>
+                            
+                            손 교수는 물음에 대한 세 가지 반응을 구분합니다:<br><br>
+                            
+                            <strong>1. 회피 (Avoidance):</strong><br>
+                            "난 복잡한 생각이 싫어" - 물음을 직면하지 않음<br><br>
+                            
+                            <strong>2. 자기기만 (Self-Deception):</strong><br>
+                            남들이 세우는 일반적인 목표를 자기 삶의 목표로 설정:
+                            <ul style="margin-left: 20px;">
+                                <li>고등학생 → 대학 입학</li>
+                                <li>대학생 → 취업</li>
+                                <li>직장인 → 노후 준비</li>
+                            </ul>
+                            이들은 "정말 중요하다고 진심으로 믿지 않지만, 스스로를 속이고 거기 매달립니다."<br>
+                            결과: "깊은 공허함"<br><br>
+                            
+                            <strong>3. 진정한 물음 (Authentic Questioning):</strong><br>
+                            • "자기 자신의 진정한 바램을 제대로 반영"<br>
+                            • "깊이 생각"하는 것<br>
+                            • "진정한 자기 반성, 철저한 물음을 통해서" 세운 목표<br><br>
+                            
+                            <strong>MetaArchitect 연결:</strong><br>
+                            이것은 <strong>Emic vs. Etic positioning</strong>과 직접 연결됩니다:<br>
+                            • 자기기만 = 타자의 Etic 관점을 자신의 Emic으로 착각<br>
+                            • 진정성 = 진정한 Emic 관점에서 출발
+                        </div>
+                        <div class="english">
+                            <strong>Core Concept: Avoidance and Confrontation</strong><br><br>
+                            
+                            Professor Son distinguishes three responses to questions:<br><br>
+                            
+                            <strong>1. Avoidance:</strong><br>
+                            "I don't like complicated thinking" - Not confronting the question<br><br>
+                            
+                            <strong>2. Self-Deception:</strong><br>
+                            Setting general goals that others set as one's life goals:
+                            <ul style="margin-left: 20px;">
+                                <li>High school student → College admission</li>
+                                <li>College student → Employment</li>
+                                <li>Worker → Retirement preparation</li>
+                            </ul>
+                            They "don't truly believe these are important, but deceive themselves and cling to them."<br>
+                            Result: "Deep emptiness"<br><br>
+                            
+                            <strong>3. Authentic Questioning:</strong><br>
+                            • "Properly reflecting one's true desires"<br>
+                            • "Thinking deeply"<br>
+                            • Goals established "through genuine self-reflection and thorough questioning"<br><br>
+                            
+                            <strong>MetaArchitect Connection:</strong><br>
+                            This directly connects to <strong>Emic vs. Etic positioning</strong>:<br>
+                            • Self-deception = Mistaking others' Etic perspective for one's Emic<br>
+                            • Authenticity = Starting from genuine Emic perspective
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>📚 Theme 6: Attitude Over Content | 태도가 내용보다 중요함</h3>
+                    <div class="bilingual-section">
+                        <div class="korean">
+                            <strong>핵심 개념: 지속하는 것은 자세</strong><br><br>
+                            
+                            손 교수의 가장 중요한 주장 중 하나:<br><br>
+                            
+                            <strong>"철학의 이론들은 시간이 지나면 잊어버리겠지만, 물음을 던지고 고민하는 자세는 우리 몸과 마음에 남아 있게 될 것입니다."</strong><br><br>
+                            
+                            이것은 형성(formation)에 대한 진술입니다:<br>
+                            • <strong>지식 < 태도</strong><br>
+                            • <strong>내용 < 방법</strong><br>
+                            • <strong>이론 < 실천</strong><br><br>
+                            
+                            <strong>역사를 통한 학습의 목적:</strong><br>
+                            • 과거 철학자들의 답을 배우는 것 (부차적)<br>
+                            • 그들이 "물음에 자세"를 배우는 것 (핵심적)<br><br>
+                            
+                            <strong>MetaArchitect 연결:</strong><br>
+                            이것이 바로 <strong>MetaArchitect가 Formation-Centered</strong>인 이유입니다. 목표는 정보 전달이 아니라 사람의 변화입니다:<br>
+                            • S-Stage 발달<br>
+                            • Learning Arc: Knowledge → Transformative Action<br>
+                            • Becoming-5: 역할의 성장
+                        </div>
+                        <div class="english">
+                            <strong>Core Concept: What Endures is Attitude</strong><br><br>
+                            
+                            One of Professor Son's most important claims:<br><br>
+                            
+                            <strong>"We may forget philosophical theories over time, but the attitude of posing questions and wrestling with them will remain in our bodies and minds."</strong><br><br>
+                            
+                            This is a statement about formation:<br>
+                            • <strong>Knowledge < Attitude</strong><br>
+                            • <strong>Content < Method</strong><br>
+                            • <strong>Theory < Practice</strong><br><br>
+                            
+                            <strong>Purpose of Learning Through History:</strong><br>
+                            • Learning past philosophers' answers (secondary)<br>
+                            • Learning their "attitude toward questions" (primary)<br><br>
+                            
+                            <strong>MetaArchitect Connection:</strong><br>
+                            This is precisely why <strong>MetaArchitect is Formation-Centered</strong>. The goal is not information transfer but transformation of persons:<br>
+                            • S-Stage development<br>
+                            • Learning Arc: Knowledge → Transformative Action<br>
+                            • Becoming-5: Growth in roles
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card" style="background: linear-gradient(135deg, rgba(74, 144, 164, 0.15) 0%, rgba(224, 122, 95, 0.15) 100%);">
+                    <h3>🎯 Integrative Insight | 통합적 통찰</h3>
+                    <div class="bilingual-section">
+                        <div class="korean">
+                            <strong>모든 주제를 관통하는 핵심:</strong><br><br>
+                            
+                            철학은 <strong>선택이 아니라 응답</strong>입니다. 물음이 우리에게 오고, 우리는 그것에 응답해야 합니다. 이 응답은:<br>
+                            • 공간적-관계적 (Where are you?)<br>
+                            • 반성적 (생각에 대한 생각)<br>
+                            • 비판적 (당연함에 대한 의심)<br>
+                            • 진정한 (자기기만 거부)<br>
+                            • 형성적 (태도의 체화)<br><br>
+                            
+                            이 모든 것이 <strong>MetaArchitect 프레임워크의 핵심 원리들</strong>과 정확히 일치합니다.
+                        </div>
+                        <div class="english">
+                            <strong>Core Penetrating All Themes:</strong><br><br>
+                            
+                            Philosophy is <strong>not a choice but a response</strong>. Questions come to us, and we must respond. This response is:<br>
+                            • Spatial-relational (Where are you?)<br>
+                            • Reflective (thinking about thinking)<br>
+                            • Critical (doubting the taken-for-granted)<br>
+                            • Authentic (rejecting self-deception)<br>
+                            • Formative (embodying attitude)<br><br>
+                            
+                            All of this aligns precisely with the <strong>core principles of the MetaArchitect framework</strong>.
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+<!-- Historical Context Tab -->
+            <div id="historical" class="tab-content" style="display: none;">
+                <h2>🏛️ Historical Context | 역사적 맥락</h2>
+                
+                <div class="context-card">
+                    <h4><span class="icon">🏺</span> 고대 그리스: 철학의 탄생 | Ancient Greece: Birth of Philosophy</h4>
+                    <div class="korean">
+                        <p><strong>기원전 6세기, 밀레토스:</strong> 탈레스, 아낙시만드로스, 아낙시메네스가 신화적 설명에서 벗어나 자연 현상을 합리적으로 설명하기 시작했습니다.</p>
+                        <p style="margin-top: 10px;"><strong>핵심 전환:</strong> "신들이 그렇게 만들었다"에서 → "자연의 원리가 무엇인가?"로</p>
+                    </div>
+                    <div class="english" style="margin-top: 15px;">
+                        <p><strong>6th century BCE, Miletus:</strong> Thales, Anaximander, and Anaximenes began explaining natural phenomena rationally, moving away from mythological explanations.</p>
+                        <p style="margin-top: 10px;"><strong>Key Shift:</strong> From "The gods made it so" → "What are the principles of nature?"</p>
+                    </div>
+                </div>
+                
+                <div class="context-card">
+                    <h4><span class="icon">💡</span> 소크라테스의 혁명 | Socratic Revolution</h4>
+                    <div class="korean">
+                        <p><strong>기원전 5세기, 아테네:</strong> 소크라테스는 철학의 초점을 자연에서 인간으로 전환했습니다.</p>
+                        <p style="margin-top: 10px;"><strong>핵심 방법론:</strong> "너 자신을 알라" (γνῶθι σεαυτόν) - 끊임없는 질문을 통한 자기 인식</p>
+                        <p style="margin-top: 10px;"><strong>소크라테스적 물음:</strong> "정의란 무엇인가?" "용기란 무엇인가?" "좋은 삶이란 무엇인가?"</p>
+                    </div>
+                    <div class="english" style="margin-top: 15px;">
+                        <p><strong>5th century BCE, Athens:</strong> Socrates shifted philosophy's focus from nature to humanity.</p>
+                        <p style="margin-top: 10px;"><strong>Core Method:</strong> "Know thyself" (γνῶθι σεαυτόν) - Self-knowledge through relentless questioning</p>
+                        <p style="margin-top: 10px;"><strong>Socratic Questions:</strong> "What is justice?" "What is courage?" "What is the good life?"</p>
+                    </div>
+                </div>
+                
+                <div class="context-card">
+                    <h4><span class="icon">🎓</span> 중세: 철학과 신학의 대화 | Medieval Period: Philosophy and Theology</h4>
+                    <div class="korean">
+                        <p><strong>4-14세기:</strong> 철학은 "신학의 시녀"(ancilla theologiae)로 여겨졌지만, 동시에 신앙과 이성의 관계를 탐구했습니다.</p>
+                        <p style="margin-top: 10px;"><strong>주요 인물:</strong> 아우구스티누스, 안셀무스, 토마스 아퀴나스</p>
+                        <p style="margin-top: 10px;"><strong>핵심 질문:</strong> "믿음과 이성은 어떻게 조화될 수 있는가?"</p>
+                    </div>
+                    <div class="english" style="margin-top: 15px;">
+                        <p><strong>4th-14th centuries:</strong> Philosophy was considered the "handmaiden of theology" (ancilla theologiae), yet explored the relationship between faith and reason.</p>
+                        <p style="margin-top: 10px;"><strong>Key Figures:</strong> Augustine, Anselm, Thomas Aquinas</p>
+                        <p style="margin-top: 10px;"><strong>Central Question:</strong> "How can faith and reason be harmonized?"</p>
+                    </div>
+                </div>
+                
+                <div class="context-card">
+                    <h4><span class="icon">🔬</span> 근대: 이성과 과학의 시대 | Modern Era: Age of Reason and Science</h4>
+                    <div class="korean">
+                        <p><strong>17-18세기:</strong> 데카르트, 스피노자, 라이프니츠, 로크, 흄, 칸트가 지식의 근거와 한계를 탐구했습니다.</p>
+                        <p style="margin-top: 10px;"><strong>데카르트의 출발점:</strong> "나는 생각한다, 고로 존재한다" (Cogito, ergo sum)</p>
+                        <p style="margin-top: 10px;"><strong>계몽주의:</strong> 이성을 통한 인간 해방과 진보의 가능성</p>
+                    </div>
+                    <div class="english" style="margin-top: 15px;">
+                        <p><strong>17th-18th centuries:</strong> Descartes, Spinoza, Leibniz, Locke, Hume, and Kant explored the foundations and limits of knowledge.</p>
+                        <p style="margin-top: 10px;"><strong>Descartes' Starting Point:</strong> "I think, therefore I am" (Cogito, ergo sum)</p>
+                        <p style="margin-top: 10px;"><strong>Enlightenment:</strong> Possibility of human liberation and progress through reason</p>
+                    </div>
+                </div>
+                
+                <div class="context-card">
+                    <h4><span class="icon">🌐</span> 현대: 다원화된 철학 | Contemporary: Pluralized Philosophy</h4>
+                    <div class="korean">
+                        <p><strong>20-21세기:</strong> 실존주의, 현상학, 분석철학, 포스트모더니즘, 동양철학의 재발견</p>
+                        <p style="margin-top: 10px;"><strong>핵심 전환:</strong> 보편적 진리 추구 → 다양한 관점과 맥락의 인정</p>
+                        <p style="margin-top: 10px;"><strong>현대적 질문:</strong> "의미는 어떻게 구성되는가?" "기술 시대에 인간이란 무엇인가?"</p>
+                    </div>
+                    <div class="english" style="margin-top: 15px;">
+                        <p><strong>20th-21st centuries:</strong> Existentialism, phenomenology, analytic philosophy, postmodernism, rediscovery of Eastern philosophy</p>
+                        <p style="margin-top: 10px;"><strong>Key Shift:</strong> From pursuit of universal truth → Recognition of diverse perspectives and contexts</p>
+                        <p style="margin-top: 10px;"><strong>Contemporary Questions:</strong> "How is meaning constructed?" "What does it mean to be human in the age of technology?"</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Literary Context Tab -->
+            <div id="literary" class="tab-content" style="display: none;">
+                <h2>📖 Literary Context | 문학적 맥락</h2>
+                
+                <div class="context-card">
+                    <h4><span class="icon">📜</span> 대화체의 전통: 플라톤의 대화편 | Dialogic Tradition: Platonic Dialogues</h4>
+                    <div class="korean">
+                        <p>플라톤은 철학을 추상적 논문이 아니라 <strong>살아있는 대화</strong>로 기록했습니다.</p>
+                        <p style="margin-top: 10px;"><strong>주요 대화편:</strong></p>
+                        <ul style="margin-left: 20px; margin-top: 8px;">
+                            <li><strong>『향연』(Symposium):</strong> "사랑이란 무엇인가?"</li>
+                            <li><strong>『국가』(Republic):</strong> "정의로운 국가란 무엇인가?"</li>
+                            <li><strong>『파이돈』(Phaedo):</strong> "영혼은 불멸하는가?"</li>
+                        </ul>
+                        <p style="margin-top: 10px;"><strong>교수법적 함의:</strong> 철학은 독백이 아니라 질문과 대답의 과정입니다.</p>
+                    </div>
+                    <div class="english" style="margin-top: 15px;">
+                        <p>Plato recorded philosophy not as abstract treatises but as <strong>living dialogues</strong>.</p>
+                        <p style="margin-top: 10px;"><strong>Major Dialogues:</strong></p>
+                        <ul style="margin-left: 20px; margin-top: 8px;">
+                            <li><strong>Symposium:</strong> "What is love?"</li>
+                            <li><strong>Republic:</strong> "What is a just state?"</li>
+                            <li><strong>Phaedo:</strong> "Is the soul immortal?"</li>
+                        </ul>
+                        <p style="margin-top: 10px;"><strong>Pedagogical Implication:</strong> Philosophy is not monologue but a process of question and answer.</p>
+                    </div>
+                </div>
+                
+                <div class="context-card">
+                    <h4><span class="icon">✍️</span> 성찰문학의 전통 | Tradition of Meditative Literature</h4>
+                    <div class="korean">
+                        <p><strong>아우구스티누스 『고백록』(Confessions, 397-400):</strong></p>
+                        <p style="margin-top: 8px;">"당신은 우리를 당신을 향하도록 만드셨으므로, 우리 마음은 당신 안에서 쉬기까지 불안합니다."</p>
+                        <p style="margin-top: 10px;"><strong>데카르트 『성찰』(Meditations, 1641):</strong></p>
+                        <p style="margin-top: 8px;">철학은 1인칭 성찰을 통해 확실성을 추구합니다.</p>
+                    </div>
+                    <div class="english" style="margin-top: 15px;">
+                        <p><strong>Augustine's Confessions (397-400):</strong></p>
+                        <p style="margin-top: 8px;">"You have made us for yourself, and our hearts are restless until they rest in you."</p>
+                        <p style="margin-top: 10px;"><strong>Descartes' Meditations (1641):</strong></p>
+                        <p style="margin-top: 8px;">Philosophy pursues certainty through first-person reflection.</p>
+                    </div>
+                </div>
+                
+                <div class="context-card">
+                    <h4><span class="icon">🎭</span> 문학 속 철학적 물음 | Philosophical Questions in Literature</h4>
+                    <div class="korean">
+                        <p><strong>도스토옙스키 『카라마조프 가의 형제들』:</strong></p>
+                        <p style="margin-top: 8px;">"만약 신이 없다면, 모든 것이 허용되는가?"</p>
+                        <p style="margin-top: 10px;"><strong>카뮈 『시지프 신화』:</strong></p>
+                        <p style="margin-top: 8px;">"진정으로 심각한 철학적 문제는 단 하나, 자살이다."</p>
+                        <p style="margin-top: 10px;"><strong>한국 문학:</strong> 이청준 『당신들의 천국』 - "정상인과 비정상인의 경계는 무엇인가?"</p>
+                    </div>
+                    <div class="english" style="margin-top: 15px;">
+                        <p><strong>Dostoevsky's The Brothers Karamazov:</strong></p>
+                        <p style="margin-top: 8px;">"If God does not exist, is everything permitted?"</p>
+                        <p style="margin-top: 10px;"><strong>Camus' The Myth of Sisyphus:</strong></p>
+                        <p style="margin-top: 8px;">"There is but one truly serious philosophical problem, and that is suicide."</p>
+                        <p style="margin-top: 10px;"><strong>Korean Literature:</strong> Lee Chung-jun's Your Paradise - "What defines the boundary between normal and abnormal?"</p>
+                    </div>
+                </div>
+                
+                <div class="context-card">
+                    <h4><span class="icon">📚</span> 본 강의의 문학적 특성 | Literary Characteristics of This Lecture</h4>
+                    <div class="korean">
+                        <p><strong>손화철 교수의 접근:</strong></p>
+                        <ul style="margin-left: 20px; margin-top: 8px;">
+                            <li><strong>대화적 어조:</strong> "여러분은 왜 여기에 계십니까?"</li>
+                            <li><strong>일상어 사용:</strong> 전문 용어보다 삶의 언어로 철학 설명</li>
+                            <li><strong>자기 성찰적:</strong> 교수 자신의 경험 ("철학과에 들어갔을 때...")</li>
+                            <li><strong>점진적 심화:</strong> 오해 → 역설 → 근본 질문으로 단계적 전개</li>
+                        </ul>
+                    </div>
+                    <div class="english" style="margin-top: 15px;">
+                        <p><strong>Professor Son's Approach:</strong></p>
+                        <ul style="margin-left: 20px; margin-top: 8px;">
+                            <li><strong>Dialogical Tone:</strong> "Why are you here?"</li>
+                            <li><strong>Everyday Language:</strong> Explaining philosophy through language of life rather than technical terms</li>
+                            <li><strong>Self-Reflective:</strong> The professor's own experience ("When I entered the philosophy department...")</li>
+                            <li><strong>Progressive Deepening:</strong> Staged development from misconceptions → paradox → fundamental question</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Cultural Context Tab -->
+            <div id="cultural" class="tab-content" style="display: none;">
+                <h2>🌍 Cultural Context | 문화적 맥락</h2>
+                
+                <div class="context-card">
+                    <h4><span class="icon">🇰🇷</span> 한국 사회와 철학 | Korean Society and Philosophy</h4>
+                    <div class="korean">
+                        <p><strong>실용주의 문화:</strong> 한국 사회는 높은 교육열과 함께 강한 실용주의 성향을 보입니다.</p>
+                        <p style="margin-top: 10px;"><strong>취업과 스펙:</strong> "철학을 전공하면 무슨 일을 할 수 있나요?"라는 질문이 빈번합니다.</p>
+                        <p style="margin-top: 10px;"><strong>문화적 긴장:</strong> 유교적 성찰 전통 vs. 현대 자본주의의 효율성 추구</p>
+                    </div>
+                    <div class="english" style="margin-top: 15px;">
+                        <p><strong>Pragmatic Culture:</strong> Korean society shows strong pragmatism alongside high educational fervor.</p>
+                        <p style="margin-top: 10px;"><strong>Employment and Specs:</strong> The question "What job can you get with a philosophy major?" is frequent.</p>
+                        <p style="margin-top: 10px;"><strong>Cultural Tension:</strong> Confucian reflective tradition vs. modern capitalist pursuit of efficiency</p>
+                    </div>
+                </div>
+                
+                <div class="context-card">
+                    <h4><span class="icon">🎓</span> 한국 대학의 교양 교육 | Liberal Arts Education in Korean Universities</h4>
+                    <div class="korean">
+                        <p><strong>교양 필수:</strong> 많은 대학에서 철학 과목이 교양 필수 또는 선택으로 운영됩니다.</p>
+                        <p style="margin-top: 10px;"><strong>학생들의 태도:</strong></p>
+                        <ul style="margin-left: 20px; margin-top: 8px;">
+                            <li>학점 관리 차원에서 접근하는 학생</li>
+                            <li>진정한 지적 호기심으로 접근하는 학생</li>
+                            <li>삶의 방향성을 찾고자 하는 학생</li>
+                        </ul>
+                    </div>
+                    <div class="english" style="margin-top: 15px;">
+                        <p><strong>General Education Requirement:</strong> Many universities offer philosophy courses as required or elective general education.</p>
+                        <p style="margin-top: 10px;"><strong>Student Attitudes:</strong></p>
+                        <ul style="margin-left: 20px; margin-top: 8px;">
+                            <li>Students approaching for GPA management</li>
+                            <li>Students with genuine intellectual curiosity</li>
+                            <li>Students seeking life direction</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="context-card">
+                    <h4><span class="icon">🌏</span> 동서양 철학의 만남 | East-West Philosophical Encounter</h4>
+                    <div class="korean">
+                        <p><strong>이중적 전통:</strong> 한국 학생들은 유교, 불교, 도교의 동양 사상과 서양 철학을 동시에 접합니다.</p>
+                        <p style="margin-top: 10px;"><strong>서양 철학 수용의 역사:</strong></p>
+                        <ul style="margin-left: 20px; margin-top: 8px;">
+                            <li>1880년대: 개화기 근대 서양 사상 유입</li>
+                            <li>1945년 이후: 미국식 자유주의 철학 확산</li>
+                            <li>1980년대: 비판 이론과 포스트모더니즘 수용</li>
+                            <li>현재: 글로벌 철학 담론 참여와 한국적 맥락화</li>
+                        </ul>
+                    </div>
+                    <div class="english" style="margin-top: 15px;">
+                        <p><strong>Dual Tradition:</strong> Korean students encounter both Eastern thought (Confucianism, Buddhism, Taoism) and Western philosophy.</p>
+                        <p style="margin-top: 10px;"><strong>History of Western Philosophy Reception:</strong></p>
+                        <ul style="margin-left: 20px; margin-top: 8px;">
+                            <li>1880s: Introduction of modern Western thought during the Enlightenment period</li>
+                            <li>Post-1945: Spread of American-style liberal philosophy</li>
+                            <li>1980s: Reception of critical theory and postmodernism</li>
+                            <li>Present: Participation in global philosophical discourse and Korean contextualization</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="context-card">
+                    <h4><span class="icon">💻</span> 디지털 시대의 철학 | Philosophy in the Digital Age</h4>
+                    <div class="korean">
+                        <p><strong>새로운 질문들:</strong></p>
+                        <ul style="margin-left: 20px; margin-top: 8px;">
+                            <li>인공지능 시대에 인간의 고유성은 무엇인가?</li>
+                            <li>가상 세계와 실제 세계의 경계는 무엇인가?</li>
+                            <li>소셜 미디어는 우리의 정체성을 어떻게 변화시키는가?</li>
+                        </ul>
+                        <p style="margin-top: 10px;"><strong>한국의 맥락:</strong> 세계 최고 수준의 디지털 인프라 속에서 철학적 성찰의 필요성</p>
+                    </div>
+                    <div class="english" style="margin-top: 15px;">
+                        <p><strong>New Questions:</strong></p>
+                        <ul style="margin-left: 20px; margin-top: 8px;">
+                            <li>What is uniquely human in the age of artificial intelligence?</li>
+                            <li>What is the boundary between virtual and real worlds?</li>
+                            <li>How does social media transform our identity?</li>
+                        </ul>
+                        <p style="margin-top: 10px;"><strong>Korean Context:</strong> The need for philosophical reflection within world-class digital infrastructure</p>
+                    </div>
+                </div>
+                
+                <div class="context-card">
+                    <h4><span class="icon">🏛️</span> 손화철 교수와 Handong Global University | Professor Son and Handong Context</h4>
+                    <div class="korean">
+                        <p><strong>기독교 세계관:</strong> 한동대는 기독교 가치관을 바탕으로 한 교육을 지향합니다.</p>
+                        <p style="margin-top: 10px;"><strong>글로벌 시민 양성:</strong> 국제화와 섬김의 리더십을 강조합니다.</p>
+                        <p style="margin-top: 10px;"><strong>통합적 학문:</strong> 신앙과 학문, 이론과 실천의 통합을 추구합니다.</p>
+                        <p style="margin-top: 10px;"><strong>본 강의의 위치:</strong> 기독교적 철학 교육과 비판적 사고 능력 배양의 조화</p>
+                    </div>
+                    <div class="english" style="margin-top: 15px;">
+                        <p><strong>Christian Worldview:</strong> Handong Global University pursues education based on Christian values.</p>
+                        <p style="margin-top: 10px;"><strong>Global Citizenship:</strong> Emphasizes internationalization and servant leadership.</p>
+                        <p style="margin-top: 10px;"><strong>Integrated Learning:</strong> Seeks integration of faith and learning, theory and practice.</p>
+                        <p style="margin-top: 10px;"><strong>This Lecture's Position:</strong> Harmony between Christian philosophical education and cultivation of critical thinking</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- MetaArchitect Map Tab -->
+            <div id="metaarchitect" class="tab-content" style="display: none;">
+                <h2>🗺️ MetaArchitect Spatial-Relational Map</h2>
+                
+                <div class="metaarchitect-box">
+                    <h4>◉ Current Coordinates | 현재 좌표</h4>
+                    <div class="coordinate">
+                        <strong>2×2 Position:</strong> Etic-person in Etic-space<br>
+                        → 현대 학생이 현대 세계에서 철학적 질문과 처음 조우
+                    </div>
+                    <div class="coordinate">
+                        <strong>7×3 Layer:</strong> Reader-World – Transitional<br>
+                        → 일상적 무관심에서 철학적 각성으로의 문턱에 위치
+                    </div>
+                    <div class="coordinate">
+                        <strong>MDHC:</strong><br>
+                        • Time: Kairotic (결정적 질문의 순간)<br>
+                        • Space: Etic → Transitional (외부에서 안으로 진입 중)<br>
+                        • Motion: Static → Toward-Inquiry (정지에서 탐구로 움직이기 시작)
+                    </div>
+                </div>
+                
+                <div class="metaarchitect-box">
+                    <h4>◉ Narrative Arc Stage | 서사 단계</h4>
+                    <div class="coordinate">
+                        <strong>Call (부름):</strong> "Why am I here?" 질문이 도착함<br>
+                        → 철학적 여정으로의 초대
+                    </div>
+                </div>
+                
+                <h3>Metabus Route | 형성 경로</h3>
+                
+                <div class="context-card">
+                    <h4><span class="icon">🚶</span> Current Position → Target Position</h4>
+                    <div class="korean">
+                        <p><strong>출발점 (Current):</strong></p>
+                        <ul style="margin-left: 20px; margin-top: 8px;">
+                            <li>2×2: Etic-person in Etic-space (철학에 대해 외부자적 관점)</li>
+                            <li>7×3: Reader-World – Etic (현대인의 일상적 시각)</li>
+                            <li>Motion: Static (철학적 질문 없이 살아감)</li>
+                        </ul>
+                        
+                        <p style="margin-top: 15px;"><strong>목표점 (Target):</strong></p>
+                        <ul style="margin-left: 20px; margin-top: 8px;">
+                            <li>2×2: Etic-person in Emic-space (철학적 세계 안으로 진입)</li>
+                            <li>7×3: Symbolic-World – Transitional (삶의 의미 패턴 인식)</li>
+                            <li>Motion: Toward-Philosophical-Life (철학적 삶을 향한 움직임)</li>
+                        </ul>
+                    </div>
+                    <div class="english" style="margin-top: 15px;">
+                        <p><strong>Starting Point (Current):</strong></p>
+                        <ul style="margin-left: 20px; margin-top: 8px;">
+                            <li>2×2: Etic-person in Etic-space (Outsider perspective on philosophy)</li>
+                            <li>7×3: Reader-World – Etic (Contemporary everyday perspective)</li>
+                            <li>Motion: Static (Living without philosophical questions)</li>
+                        </ul>
+                        
+                        <p style="margin-top: 15px;"><strong>Target Point:</strong></p>
+                        <ul style="margin-left: 20px; margin-top: 8px;">
+                            <li>2×2: Etic-person in Emic-space (Entering the philosophical world)</li>
+                            <li>7×3: Symbolic-World – Transitional (Recognizing meaning patterns in life)</li>
+                            <li>Motion: Toward-Philosophical-Life (Movement toward philosophical living)</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="context-card">
+                    <h4><span class="icon">◎</span> High-Touch Nodes | 고접촉 노드</h4>
+                    <div style="font-family: monospace; font-size: 0.95em; line-height: 2;">
+                        ◎ Node 1: <strong>물음의 도착</strong> (Arrival of Question)<br>
+                        &nbsp;&nbsp;&nbsp;→ "Why study philosophy?" 질문이 개인화됨<br>
+                        <br>
+                        ◎ Node 2: <strong>오해들과의 대면</strong> (Facing Misconceptions)<br>
+                        &nbsp;&nbsp;&nbsp;→ 자신 안의 편견을 인식하고 해체<br>
+                        <br>
+                        ◎ Node 3: <strong>역설의 발견</strong> (Discovery of Paradox)<br>
+                        &nbsp;&nbsp;&nbsp;→ 철학이 쓸모없어 보이지만 항상 존재해온 역설<br>
+                        <br>
+                        ◎ Node 4: <strong>근본 질문과의 조우</strong> (Encounter with Fundamental Question)<br>
+                        &nbsp;&nbsp;&nbsp;→ "Why am I here?"가 자신의 질문이 됨<br>
+                        <br>
+                        ◎ Node 5: <strong>메타적 각성</strong> (Meta-Awakening)<br>
+                        &nbsp;&nbsp;&nbsp;→ 철학을 묻는 것 자체가 철학임을 깨달음
+                    </div>
+                </div>
+                
+                <div class="context-card">
+                    <h4><span class="icon">⚡</span> Kairos Moments | 카이로스 순간</h4>
+                    <div class="korean">
+                        <p><strong>⚡ Kairos 1:</strong> "여러분은 왜 여기에 계십니까?"</p>
+                        <p style="margin-left: 20px; margin-top: 5px;">→ 일반적 질문에서 개인적 질문으로의 전환점</p>
+                        
+                        <p style="margin-top: 12px;"><strong>⚡ Kairos 2:</strong> "그 물음 자체가 이미 철학인지도 모릅니다"</p>
+                        <p style="margin-left: 20px; margin-top: 5px;">→ 철학이 삶과 분리되지 않음을 깨닫는 순간</p>
+                        
+                        <p style="margin-top: 12px;"><strong>⚡ Kairos 3:</strong> '여기'의 다층적 의미 발견</p>
+                        <p style="margin-left: 20px; margin-top: 5px;">→ 단순한 장소에서 존재론적 질문으로의 심화</p>
+                    </div>
+                    <div class="english" style="margin-top: 15px;">
+                        <p><strong>⚡ Kairos 1:</strong> "Why are you here?"</p>
+                        <p style="margin-left: 20px; margin-top: 5px;">→ Turning point from general to personal question</p>
+                        
+                        <p style="margin-top: 12px;"><strong>⚡ Kairos 2:</strong> "That question itself may already be philosophy"</p>
+                        <p style="margin-left: 20px; margin-top: 5px;">→ Moment of realizing philosophy is not separate from life</p>
+                        
+                        <p style="margin-top: 12px;"><strong>⚡ Kairos 3:</strong> Discovering multiple meanings of 'here'</p>
+                        <p style="margin-left: 20px; margin-top: 5px;">→ Deepening from simple location to ontological question</p>
+                    </div>
+                </div>
+                
+                <div class="context-card">
+                    <h4><span class="icon">🛡️</span> Justice Shields | 정의 방패</h4>
+                    <div class="korean">
+                        <p><strong>🛡️ Shield 1: 비판단적 공간</strong></p>
+                        <p style="margin-left: 20px; margin-top: 5px;">모든 질문이 환영받는 안전한 탐구 공간 보장</p>
+                        
+                        <p style="margin-top: 12px;"><strong>🛡️ Shield 2: 다양한 진입점 인정</strong></p>
+                        <p style="margin-left: 20px; margin-top: 5px;">학점 관리든, 호기심이든, 실존적 위기든 - 모든 동기 존중</p>
+                        
+                        <p style="margin-top: 12px;"><strong>🛡️ Shield 3: 점진적 심화</strong></p>
+                        <p style="margin-left: 20px; margin-top: 5px;">압도하지 않고, 오해부터 시작하여 점차 깊이로</p>
+                    </div>
+                    <div class="english" style="margin-top: 15px;">
+                        <p><strong>🛡️ Shield 1: Non-Judgmental Space</strong></p>
+                        <p style="margin-left: 20px; margin-top: 5px;">Ensuring safe inquiry space where all questions are welcome</p>
+                        
+                        <p style="margin-top: 12px;"><strong>🛡️ Shield 2: Recognition of Diverse Entry Points</strong></p>
+                        <p style="margin-left: 20px; margin-top: 5px;">Respecting all motivations - whether GPA, curiosity, or existential crisis</p>
+                        
+                        <p style="margin-top: 12px;"><strong>🛡️ Shield 3: Progressive Deepening</strong></p>
+                        <p style="margin-left: 20px; margin-top: 5px;">Not overwhelming; starting from misconceptions, gradually moving to depth</p>
+                    </div>
+                </div>
+                
+                <div class="context-card">
+                    <h4><span class="icon">⫞</span> Sabbath Brakes | 안식 브레이크</h4>
+                    <div class="korean">
+                        <p><strong>⫞ Brake 1: 답을 강요하지 않음</strong></p>
+                        <p style="margin-left: 20px; margin-top: 5px;">질문 자체가 가치 있음을 인정하고 머무를 시간 제공</p>
+                        
+                        <p style="margin-top: 12px;"><strong>⫞ Brake 2: 일상으로의 연결</strong></p>
+                        <p style="margin-left: 20px; margin-top: 5px;">추상적 이론보다 구체적 삶의 맥락에서 시작</p>
+                        
+                        <p style="margin-top: 12px;"><strong>⫞ Brake 3: 성찰의 리듬</strong></p>
+                        <p style="margin-left: 20px; margin-top: 5px;">학습-성찰-적용의 균형잡힌 순환 유지</p>
+                    </div>
+                    <div class="english" style="margin-top: 15px;">
+                        <p><strong>⫞ Brake 1: Not Forcing Answers</strong></p>
+                        <p style="margin-left: 20px; margin-top: 5px;">Acknowledging the value of questions themselves; providing time to dwell</p>
+                        
+                        <p style="margin-top: 12px;"><strong>⫞ Brake 2: Connection to Daily Life</strong></p>
+                        <p style="margin-left: 20px; margin-top: 5px;">Starting from concrete life contexts rather than abstract theory</p>
+                        
+                        <p style="margin-top: 12px;"><strong>⫞ Brake 3: Rhythm of Reflection</strong></p>
+                        <p style="margin-left: 20px; margin-top: 5px;">Maintaining balanced cycle of learning-reflection-application</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Quiz Tab -->
+            <div id="quiz" class="tab-content" style="display: none;">
+                <h2>✅ Interactive Quiz | 상호작용 퀴즈</h2>
+                
+                                <div style="background: linear-gradient(135deg, #4a90a4 0%, #e07a5f 100%); color: white; padding: 15px 20px; border-radius: 8px; margin-bottom: 20px; text-align: center;">
+                    <strong>🌐 Bilingual Quiz | 이중 언어 퀴즈</strong><br>
+                    <span style="font-size: 0.9em; opacity: 0.95;">All questions and options are provided in both Korean and English</span><br>
+                    <span style="font-size: 0.9em; opacity: 0.95;">모든 질문과 선택지가 한국어와 영어로 제공됩니다</span>
+                </div>
+                
+<div class="bilingual-section">
+                    <div class="korean">
+                        10개의 다지선다형 문제를 통해 강의 내용을 확인하세요. 각 질문에 답하면 즉시 피드백과 설명이 제공됩니다.
+                    </div>
+                    <div class="english">
+                        Test your understanding through 10 multiple-choice questions. Instant feedback and explanations provided for each question.
+                    </div>
+                </div>
+                
+                <div id="quizContainer">
+                    <!-- Quiz questions will be dynamically generated -->
+                </div>
+                
+                <div id="scoreDisplay" style="display: none;">
+                    <div class="score-display">
+                        <h3>Quiz Complete! | 퀴즈 완료!</h3>
+                        <div class="score-number" id="finalScore">0/10</div>
+                        <p id="scoreMessage"></p>
+                        <button class="submit-btn" onclick="resetQuiz()" style="margin-top: 20px;">다시 풀기 | Retry Quiz</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="navigation-footer">
+            <div class="auto-save-indicator">
+                <span style="color: var(--success); font-size: 1.2em;">✓</span>
+                <span id="saveStatus">Progress auto-saved | 진행상황 자동저장됨</span>
+            </div>
+            <div style="color: var(--text); opacity: 0.7; font-size: 0.9em;">
+                Week 1 of 12 | MetaArchitect Framework v3.3
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Quiz Data
+        const quizData = [
+            {
+                question: "강의에서 제시된 철학에 대한 일반적 오해가 <strong>아닌</strong> 것은?\nWhich is NOT a common misconception about philosophy presented in the lecture?",
+                options: [
+                    "철학은 배부른 사람들이 하는 것이다 | Philosophy is for the well-fed",
+                    "철학은 쓸데없는 생각이다 | Philosophy is useless thinking",
+                    "철학은 삶의 근본 질문을 다룬다 | Philosophy deals with fundamental questions of life",
+                    "철학은 점쟁이의 학문이다 | Philosophy is the study of fortune tellers"
+                ],
+                correct: 2,
+                explanation: "강의는 철학이 삶의 근본 질문을 다룬다는 것을 올바른 이해로 제시합니다. 나머지는 모두 일반적 오해들입니다.\nThe lecture presents philosophy as dealing with fundamental questions of life as the correct understanding. The rest are all misconceptions."
+            },
+            {
+                question: "손화철 교수가 제시한 첫 번째 핵심 질문은 무엇입니까?\nWhat is the first key question Professor Son presents?",
+                options: [
+                    "철학이란 무엇인가? | What is philosophy?",
+                    "여러분은 왜 여기에 계십니까? | Why are you here?",
+                    "진리란 무엇인가? | What is truth?",
+                    "어떻게 살아야 하는가? | How should we live?"
+                ],
+                correct: 1,
+                explanation: "교수는 '여러분은 왜 여기에 계십니까?'라는 질문을 가장 기본적인 물음으로 제시합니다. 이것은 인생의 가장 기본적인 물음입니다.\nThe professor presents 'Why are you here?' as the most fundamental question. This is life's most basic inquiry."
+            },
+            {
+                question: "강의에서 제시된 철학의 역설은 무엇입니까?\nWhat is the paradox of philosophy presented in the lecture?",
+                options: [
+                    "철학은 어렵지만 재미있다 | Philosophy is difficult but fun",
+                    "부정적 인식에도 불구하고 항상 인류 역사와 함께 있었다 | Despite negative perceptions, it has always accompanied human history",
+                    "철학자들은 많지만 철학 문제는 풀리지 않는다 | There are many philosophers but philosophical problems remain unsolved",
+                    "철학은 실용적이지 않지만 돈을 많이 번다 | Philosophy is impractical but earns a lot of money"
+                ],
+                correct: 1,
+                explanation: "강의는 철학에 대한 부정적 인식이 많음에도 불구하고, 철학이 항상 인류의 역사와 함께 있었다는 역설을 지적합니다.\nThe lecture points out the paradox that despite many negative perceptions, philosophy has always been present throughout human history."
+            },
+            {
+                question: "강의에 따르면, 철학을 공부하기 전에 물어야 할 질문은?\nAccording to the lecture, what question should we ask before studying philosophy?",
+                options: [
+                    "철학의 역사는 무엇인가? | What is the history of philosophy?",
+                    "누가 가장 위대한 철학자인가? | Who is the greatest philosopher?",
+                    "왜 철학을 공부해야 하는가? | Why should we study philosophy?",
+                    "철학 시험은 어떻게 준비하는가? | How do we prepare for philosophy exams?"
+                ],
+                correct: 2,
+                explanation: "강의는 철학을 공부하기 전에 '왜 철학을 공부해야 하는지'를 물어볼 필요가 있다고 강조합니다. 그리고 바로 그 물음 자체가 이미 철학일 수 있습니다.\nThe lecture emphasizes the need to ask 'why we should study philosophy' before studying it. And that very question itself may already be philosophy."
+            },
+            {
+                question: "'여기'라는 말의 다층적 의미에 포함되지 <strong>않는</strong> 것은?\nWhich is NOT included in the multiple meanings of 'here'?",
+                options: [
+                    "왜 이 강의실에 있는가? | Why am I in this classroom?",
+                    "왜 한국에 있는가? | Why am I in Korea?",
+                    "왜 과거에 있었는가? | Why was I in the past?",
+                    "왜 지구에 있는가? | Why am I on Earth?"
+                ],
+                correct: 2,
+                explanation: "'여기'는 현재의 공간적 위치(강의실, 한국, 지구)를 의미하며 시간적 과거는 포함하지 않습니다.\n'Here' refers to present spatial location (classroom, Korea, Earth) and does not include temporal past."
+            },
+            {
+                question: "소크라테스가 철학에 기여한 핵심 전환은 무엇입니까?\nWhat was Socrates' key contribution to philosophy?",
+                options: [
+                    "자연 과학의 발전 | Development of natural science",
+                    "철학의 초점을 자연에서 인간으로 전환 | Shifting philosophy's focus from nature to humanity",
+                    "논리학의 창시 | Founding of logic",
+                    "정치 체제의 개혁 | Reform of political systems"
+                ],
+                correct: 1,
+                explanation: "소크라테스는 기원전 5세기에 철학의 초점을 자연에서 인간으로 전환했습니다. '너 자신을 알라'는 그의 핵심 방법론이었습니다.\nSocrates shifted philosophy's focus from nature to humanity in the 5th century BCE. 'Know thyself' was his core methodology."
+            },
+            {
+                question: "한국 사회에서 철학에 대한 태도를 형성하는 문화적 긴장은?\nWhat cultural tension shapes attitudes toward philosophy in Korean society?",
+                options: [
+                    "동양 철학 vs. 서양 철학 | Eastern vs. Western philosophy",
+                    "유교적 성찰 전통 vs. 현대 자본주의의 효율성 추구 | Confucian reflective tradition vs. modern capitalist pursuit of efficiency",
+                    "불교 vs. 기독교 | Buddhism vs. Christianity",
+                    "이론 vs. 실험 | Theory vs. experiment"
+                ],
+                correct: 1,
+                explanation: "한국 사회는 유교적 성찰 전통과 현대 자본주의의 효율성 추구 사이의 긴장을 경험합니다. 이것이 철학에 대한 양가적 태도를 만듭니다.\nKorean society experiences tension between Confucian reflective tradition and modern capitalist pursuit of efficiency. This creates ambivalent attitudes toward philosophy."
+            },
+            {
+                question: "플라톤의 대화편이 철학 교육에 시사하는 점은?\nWhat does Plato's dialogue form suggest for philosophical education?",
+                options: [
+                    "철학은 혼자 공부해야 한다 | Philosophy should be studied alone",
+                    "철학은 독백이 아니라 질문과 대답의 과정이다 | Philosophy is not monologue but a process of question and answer",
+                    "철학은 오직 천재만 할 수 있다 | Only geniuses can do philosophy",
+                    "철학은 책으로만 배울 수 있다 | Philosophy can only be learned from books"
+                ],
+                correct: 1,
+                explanation: "플라톤은 철학을 추상적 논문이 아니라 살아있는 대화로 기록했습니다. 이는 철학이 독백이 아니라 질문과 대답의 과정임을 보여줍니다.\nPlato recorded philosophy as living dialogues, not abstract treatises. This shows that philosophy is a process of question and answer, not monologue."
+            },
+            {
+                question: "MetaArchitect 프레임워크에서 이 강의의 '2×2 Position'은?\nWhat is this lecture's '2×2 Position' in the MetaArchitect framework?",
+                options: [
+                    "Emic-person in Emic-space",
+                    "Emic-person in Etic-space",
+                    "Etic-person in Emic-space",
+                    "Etic-person in Etic-space"
+                ],
+                correct: 3,
+                explanation: "학생들은 Etic-person in Etic-space에 위치합니다 - 현대 학생이 현대 세계에서 철학적 질문과 처음 조우하는 상황입니다.\nStudents are positioned as Etic-person in Etic-space - contemporary students encountering philosophical questions in the modern world for the first time."
+            },
+            {
+                question: "강의가 제시하는 첫 번째 'Kairos 순간'은 무엇입니까?\nWhat is the first 'Kairos moment' presented in the lecture?",
+                options: [
+                    "철학 시험을 통과하는 순간 | Passing the philosophy exam",
+                    "'여러분은 왜 여기에 계십니까?'라는 질문 | The question 'Why are you here?'",
+                    "졸업하는 순간 | Graduation moment",
+                    "첫 수업에 들어오는 순간 | Entering the first class"
+                ],
+                correct: 1,
+                explanation: "'여러분은 왜 여기에 계십니까?'라는 질문은 첫 번째 Kairos 순간입니다 - 일반적 질문에서 개인적 질문으로의 결정적 전환점입니다.\n'Why are you here?' is the first Kairos moment - a decisive turning point from general to personal question."
+            }
+        ];
+
+        let currentAnswers = new Array(quizData.length).fill(null);
+        let quizSubmitted = false;
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            generateQuiz();
+            loadProgress();
+            updateProgress();
+        });
+
+        // Tab Switching
+        function showTab(tabName) {
+            // Hide all tabs
+            document.querySelectorAll('.tab-content').forEach(content => {
+                content.classList.remove('active');
+            });
+            document.querySelectorAll('.tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            // Show selected tab
+            document.getElementById(tabName).classList.add('active');
+            event.target.classList.add('active');
+            
+            // Save progress
+            saveProgress();
+            updateProgress();
+        }
+
+        // Generate Quiz
+        function generateQuiz() {
+            const container = document.getElementById('quizContainer');
+            container.innerHTML = '';
+            
+            quizData.forEach((q, index) => {
+                const questionDiv = document.createElement('div');
+                questionDiv.className = 'quiz-question';
+                questionDiv.id = `question-${index}`;
+                
+                let optionsHTML = '';
+                q.options.forEach((option, optIndex) => {
+                    optionsHTML += `
+                        <div class="option" onclick="selectOption(${index}, ${optIndex})">
+                            <span class="option-label">${String.fromCharCode(65 + optIndex)}.</span>
+                            <span>${option}</span>
+                        </div>
+                    `;
+                });
+                
+                questionDiv.innerHTML = `
+                    <div class="question-header">
+                        <span class="question-number">Question ${index + 1}/10</span>
+                    </div>
+                    <div class="question-text">${q.question}</div>
+                    <div class="options" id="options-${index}">
+                        ${optionsHTML}
+                    </div>
+                    <div class="feedback" id="feedback-${index}">
+                        <div id="feedback-text-${index}"></div>
+                        <div class="explanation">${q.explanation}</div>
+                    </div>
+                `;
+                
+                container.appendChild(questionDiv);
+            });
+            
+            // Add submit button
+            const submitDiv = document.createElement('div');
+            submitDiv.style.marginTop = '30px';
+            submitDiv.style.textAlign = 'center';
+            submitDiv.innerHTML = `
+                <button class="submit-btn" onclick="submitQuiz()" id="submitBtn">
+                    제출하기 | Submit Quiz
+                </button>
+            `;
+            container.appendChild(submitDiv);
+        }
+
+        // Select Option
+        function selectOption(questionIndex, optionIndex) {
+            if (quizSubmitted) return;
+            
+            currentAnswers[questionIndex] = optionIndex;
+            
+            // Update UI
+            const optionsContainer = document.getElementById(`options-${questionIndex}`);
+            const options = optionsContainer.querySelectorAll('.option');
+            options.forEach((opt, idx) => {
+                opt.classList.remove('selected');
+                if (idx === optionIndex) {
+                    opt.classList.add('selected');
+                }
+            });
+            
+            saveProgress();
+            updateProgress();
+        }
+
+        // Submit Quiz
+        function submitQuiz() {
+            if (quizSubmitted) return;
+            
+            // Check if all questions answered
+            if (currentAnswers.includes(null)) {
+                alert('모든 질문에 답해주세요!\nPlease answer all questions!');
+                return;
+            }
+            
+            quizSubmitted = true;
+            let score = 0;
+            
+            quizData.forEach((q, index) => {
+                const questionDiv = document.getElementById(`question-${index}`);
+                const feedback = document.getElementById(`feedback-${index}`);
+                const feedbackText = document.getElementById(`feedback-text-${index}`);
+                const options = document.getElementById(`options-${index}`).querySelectorAll('.option');
+                
+                const userAnswer = currentAnswers[index];
+                const isCorrect = userAnswer === q.correct;
+                
+                if (isCorrect) {
+                    score++;
+                    questionDiv.classList.add('answered-correct');
+                    feedback.classList.add('correct', 'show');
+                    feedbackText.innerHTML = '<strong>✓ 정답입니다! | Correct!</strong>';
+                    options[userAnswer].classList.add('correct');
+                } else {
+                    questionDiv.classList.add('answered-wrong');
+                    feedback.classList.add('wrong', 'show');
+                    feedbackText.innerHTML = '<strong>✗ 오답입니다. | Incorrect.</strong>';
+                    options[userAnswer].classList.add('wrong');
+                    options[q.correct].classList.add('correct');
+                }
+            });
+            
+            // Show score
+            displayScore(score);
+            
+            // Disable submit button
+            document.getElementById('submitBtn').disabled = true;
+            document.getElementById('submitBtn').textContent = '제출 완료 | Submitted';
+            
+            saveProgress();
+            updateProgress();
+        }
+
+        // Display Score
+        function displayScore(score) {
+            const scoreDisplay = document.getElementById('scoreDisplay');
+            const finalScore = document.getElementById('finalScore');
+            const scoreMessage = document.getElementById('scoreMessage');
+            
+            finalScore.textContent = `${score}/10`;
+            
+            let message = '';
+            if (score === 10) {
+                message = "완벽합니다! 탁월한 이해도를 보여주셨습니다!\nPerfect! You've demonstrated excellent understanding!";
+            } else if (score >= 8) {
+                message = "훌륭합니다! 강의 내용을 잘 이해하셨습니다.\nExcellent! You've understood the lecture well.";
+            } else if (score >= 6) {
+                message = "좋습니다! 핵심 내용을 파악하셨네요.\nGood! You've grasped the key concepts.";
+            } else if (score >= 4) {
+                message = "괜찮습니다. 강의를 다시 복습해보세요.\nFair. Please review the lecture again.";
+            } else {
+                message = "더 노력이 필요합니다. 강의 내용을 다시 학습해주세요.\nMore effort needed. Please study the lecture content again.";
+            }
+            
+            scoreMessage.textContent = message;
+            scoreDisplay.style.display = 'block';
+            scoreDisplay.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Reset Quiz
+        function resetQuiz() {
+            currentAnswers = new Array(quizData.length).fill(null);
+            quizSubmitted = false;
+            
+            document.getElementById('scoreDisplay').style.display = 'none';
+            document.getElementById('submitBtn').disabled = false;
+            document.getElementById('submitBtn').textContent = '제출하기 | Submit Quiz';
+            
+            quizData.forEach((q, index) => {
+                const questionDiv = document.getElementById(`question-${index}`);
+                const feedback = document.getElementById(`feedback-${index}`);
+                const options = document.getElementById(`options-${index}`).querySelectorAll('.option');
+                
+                questionDiv.classList.remove('answered-correct', 'answered-wrong');
+                feedback.classList.remove('correct', 'wrong', 'show');
+                options.forEach(opt => {
+                    opt.classList.remove('selected', 'correct', 'wrong');
+                });
+            });
+            
+            saveProgress();
+            updateProgress();
+            
+            // Scroll to top of quiz
+            document.getElementById('quiz').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Progress Management
+        function updateProgress() {
+            let completed = 0;
+            const total = 6; // 6 tabs
+            
+            // Check each tab
+            if (localStorage.getItem('week1_lecture_viewed')) completed++;
+            if (localStorage.getItem('week1_historical_viewed')) completed++;
+            if (localStorage.getItem('week1_literary_viewed')) completed++;
+            if (localStorage.getItem('week1_cultural_viewed')) completed++;
+            if (localStorage.getItem('week1_metaarchitect_viewed')) completed++;
+            if (quizSubmitted) completed++;
+            
+            const percentage = Math.round((completed / total) * 100);
+            const progressBar = document.getElementById('progressBar');
+            progressBar.style.width = percentage + '%';
+            progressBar.textContent = percentage + '%';
+        }
+
+        function saveProgress() {
+            // Mark current tab as viewed
+            const activeTab = document.querySelector('.tab.active');
+            if (activeTab) {
+                const tabText = activeTab.textContent;
+                if (tabText.includes('Lecture')) {
+                    localStorage.setItem('week1_lecture_viewed', 'true');
+                } else if (tabText.includes('Historical')) {
+                    localStorage.setItem('week1_historical_viewed', 'true');
+                } else if (tabText.includes('Literary')) {
+                    localStorage.setItem('week1_literary_viewed', 'true');
+                } else if (tabText.includes('Cultural')) {
+                    localStorage.setItem('week1_cultural_viewed', 'true');
+                } else if (tabText.includes('MetaArchitect')) {
+                    localStorage.setItem('week1_metaarchitect_viewed', 'true');
+                }
+            }
+            
+            // Save quiz answers
+            localStorage.setItem('week1_quiz_answers', JSON.stringify(currentAnswers));
+            localStorage.setItem('week1_quiz_submitted', quizSubmitted);
+            
+            // Update save indicator
+            const saveStatus = document.getElementById('saveStatus');
+            saveStatus.textContent = 'Progress saved! | 진행상황 저장됨!';
+            setTimeout(() => {
+                saveStatus.textContent = 'Progress auto-saved | 진행상황 자동저장됨';
+            }, 2000);
+        }
+
+        function loadProgress() {
+            // Load quiz answers
+            const savedAnswers = localStorage.getItem('week1_quiz_answers');
+            if (savedAnswers) {
+                currentAnswers = JSON.parse(savedAnswers);
+            }
+            
+            const savedSubmitted = localStorage.getItem('week1_quiz_submitted');
+            if (savedSubmitted === 'true') {
+                quizSubmitted = true;
+            }
+        }
+    
+
+        // Language Toggle Functionality
+        function switchLanguage(lang) {
+            const body = document.body;
+            const buttons = document.querySelectorAll('.lang-btn');
+            
+            // Remove all active classes
+            buttons.forEach(btn => btn.classList.remove('active'));
+            
+            // Add active class to clicked button
+            const activeBtn = document.querySelector(`.lang-btn[data-lang="${lang}"]`);
+            if (activeBtn) {
+                activeBtn.classList.add('active');
+            }
+            
+            // Update body class
+            body.className = '';
+            if (lang === 'korean') {
+                body.classList.add('show-korean-only');
+            } else if (lang === 'english') {
+                body.classList.add('show-english-only');
+            } else {
+                body.classList.add('show-both');
+            }
+            
+            // Save preference
+            try {
+                localStorage.setItem('philosophyLangPreference', lang);
+            } catch (e) {
+                console.log('Could not save language preference');
+            }
+        }
+        
+        // Load saved language preference on page load
+        function loadLanguagePreference() {
+            try {
+                const savedLang = localStorage.getItem('philosophyLangPreference');
+                if (savedLang && ['both', 'korean', 'english'].includes(savedLang)) {
+                    switchLanguage(savedLang);
+                }
+            } catch (e) {
+                console.log('Could not load language preference');
+            }
+        }
+        
+        // Initialize on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            loadLanguagePreference();
+            initializeTabs();});
+
+    
+        // Tab switching functionality
+        function switchTab(event, tabName) {
+            // Prevent default button behavior
+            if (event) {
+                event.preventDefault();
+            }
+            
+            // Hide all tab contents
+            const tabContents = document.querySelectorAll('.tab-content');
+            tabContents.forEach(content => {
+                content.classList.remove('active');
+                content.style.display = 'none';
+            });
+            
+            // Remove active class from all buttons
+            const tabButtons = document.querySelectorAll('.tab-button');
+            tabButtons.forEach(button => {
+                button.classList.remove('active');
+            });
+            
+            // Show selected tab content
+            const selectedTab = document.getElementById(tabName);
+            if (selectedTab) {
+                selectedTab.classList.add('active');
+                selectedTab.style.display = 'block';
+            }
+            
+            // Add active class to clicked button
+            if (event && event.currentTarget) {
+                event.currentTarget.classList.add('active');
+            } else {
+                // If no event (direct call), find and activate button
+                const activeButton = document.querySelector(`[data-tab="${tabName}"]`);
+                if (activeButton) {
+                    activeButton.classList.add('active');
+                }
+            }
+            
+            // Save current tab
+            try {
+                localStorage.setItem('philosophyActiveTab', tabName);
+            } catch (e) {
+                console.log('Could not save tab preference');
+            }
+        }
+        
+        // Initialize tabs on page load
+        function initializeTabs() {
+            // Get saved tab or default to 'lecture'
+            let activeTab = 'lecture';
+            try {
+                const savedTab = localStorage.getItem('philosophyActiveTab');
+                if (savedTab) {
+                    activeTab = savedTab;
+                }
+            } catch (e) {
+                console.log('Could not load tab preference');
+            }
+            
+            // Activate the tab
+            switchTab(null, activeTab);
+        }
+
+    </script>
+</body>
+</html>
